@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hardware · Tejaskumar Reddy J</title>
+<meta name="description" content="A neural network on an Arduino, a CUDA kernel and electronics work.">
+<meta property="og:title" content="Tejaskumar Reddy J">
+<meta property="og:description" content="157th of 30,000+ in the Amazon ML Challenge, IEEE paper, Nokia research intern. AI agents and language-model training data.">
+<meta name="theme-color" content="#07110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%2307110f' d='M0 0h8v8H0z'/%3E%3Cpath fill='%238ff0c8' d='M1 1h6v2H5v4H3V3H1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Jersey+25&display=swap">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav aria-label="Main"><div class="wrap">
+<a href="index.html">Tejaskumar</a><a href="index.html#experience">Experience</a><a href="era-v5.html">120B LLM</a><a href="agents.html">Agents</a><a href="research.html">Research</a><a href="competitions.html">Competitions</a><a href="hardware.html" aria-current="page">Hardware</a><a href="#contact">Contact</a>
+</div></nav>
+<main id="main">
+<section class="band raised" id="hardware"><div class="wrap">
+<div class="two"><h2>Hardware</h2>
+<p>My degree is in electronics and communication. I like knowing what the machine is doing underneath the model.</p></div>
+<div class="two gap">
+<div>
+<h3>A neural network in 7 bytes</h3>
+<p>I trained a tiny network on my laptop to grow a diamond from a single cell, then shrank it to whole numbers and put it on an Arduino Uno-class board with 2 KB of memory. The board runs every step itself.</p>
+<p>All 576 cells matched the laptop version, using 144 bytes for the grids and 191 milliseconds for ten steps.</p>
+<p><span class="soon">Code link coming soon</span></p>
+</div>
+<figure><img class="px" src="img/arduino.png" width="128" height="24" loading="lazy" alt="Five frames captured from the board: one lit cell grows into a diamond that fills a 24 by 24 grid">
+<figcaption>Steps 0, 1, 3, 5 and 10, as sent back by the board.</figcaption></figure>
+</div>
+<ul class="more">
+<li><b>Electronics background</b><p>Antenna and array design in CST Studio, digital design in Verilog with Vivado, Cadence Virtuoso and LTspice, and coursework in VLSI, signal processing, 5G and 6G and high-performance computing.</p></li>
+<li><b>1,213× faster on a GPU</b><p>Gaussian blur written as a CUDA kernel with one thread per pixel, against a single-threaded CPU version at 512 by 512. I timed data transfer and computation separately, so it's clear where small images stop paying off.</p></li>
+</ul>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap">
+<h2>Looking for research and engineering roles from 2027</h2>
+<a class="mail" href="mailto:tejaskumar.jaikrishnan@gmail.com">tejaskumar.jaikrishnan@gmail.com</a>
+<div class="row"><a href="https://github.com/TEJASKUMAR-REDDY-J">GitHub</a><a href="https://huggingface.co/Tejaskumar">Hugging Face</a><a href="https://www.linkedin.com/in/tejaskumar-reddy-j-635624290/">LinkedIn</a><a href="https://tejaskumarreddyj.substack.com">Substack</a></div>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

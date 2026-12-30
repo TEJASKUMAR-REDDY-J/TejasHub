@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agents · Tejaskumar Reddy J</title>
+<meta name="description" content="AI agents whose limits live in code: Nokia, GramSetu, Grove, Riverstead and TabHoarder.">
+<meta property="og:title" content="Tejaskumar Reddy J">
+<meta property="og:description" content="157th of 30,000+ in the Amazon ML Challenge, IEEE paper, Nokia research intern. AI agents and language-model training data.">
+<meta name="theme-color" content="#07110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%2307110f' d='M0 0h8v8H0z'/%3E%3Cpath fill='%238ff0c8' d='M1 1h6v2H5v4H3V3H1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Jersey+25&display=swap">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav aria-label="Main"><div class="wrap">
+<a href="index.html">Tejaskumar</a><a href="index.html#experience">Experience</a><a href="era-v5.html">120B LLM</a><a href="agents.html" aria-current="page">Agents</a><a href="research.html">Research</a><a href="competitions.html">Competitions</a><a href="hardware.html">Hardware</a><a href="#contact">Contact</a>
+</div></nav>
+<main id="main">
+<section class="band raised" id="agents"><div class="wrap">
+<div class="two"><h2>Agents that can't talk their way past the rules</h2>
+<p>A language model is good at judgement and bad at limits. So in my agents the model proposes, and ordinary code decides what is allowed.</p></div>
+
+<article id="nokia" class="demo two">
+<div>
+<h3>Nokia: finding the 0.2% that matters</h3>
+<p>As a research intern I built a real-time pipeline that reads the signalling traffic between phones, base stations and the core of a mobile network. It keeps 0.2% of the raw data and still shows an engineer what went wrong. The captures ran to about 10 GB and millions of packets, across five telecom protocols.</p>
+<p>Fixed rules over a resizable sliding window flag the anomalies. A language model only explains them in plain words, so a made-up alarm can't come from the model. I also built the checks that trace every reported figure back to a real computation.</p>
+</div>
+<div>
+<p>It surfaced paging inefficiencies and high-risk procedure codes that hadn't been noticed before. I packaged the analysis as 15 tools that other agents can call over the A2A protocol, with live dashboards in Grafana and Prometheus.</p>
+<p>When I last measured it, the full suite of 457 tests passed and live analysis kept up with 8,000 packets a second on a two-core laptop. A filter in front of the agent blocked all 33 hostile prompts in my test set and let all 36 genuine questions through.</p>
+<p><span class="soon">Code link coming soon</span></p>
+<p><b>What it led to.</b> I've since been building an independent tracker for ordinary network traffic. It captures packets live and offers scanning, DNS, web, TCP, encryption and behaviour checks as tools. An agent picks the ones a question needs, using a model that runs on the same machine.</p>
+</div>
+</article>
+
+<article id="gramsetu" class="demo two">
+<div>
+<h3>GramSetu: credit without a credit history</h3>
+<p>Twelve agents that help rural borrowers in India who have no formal credit record. They handle onboarding, reading documents, scoring, loan advice and a voice assistant in English, Hindi and Kannada.</p>
+<p>To see which factors matter, I trained a TabNet model on a dataset we generated to cover different kinds of borrower. In the app, agents do the talking, but the score comes from five fixed weights. A borrower can be told exactly why they got the number they did, and what would raise it. It reached the top 15 of more than 5,000 teams at SAP Hackfest 2025.</p>
+<p><a href="https://github.com/TEJASKUMAR-REDDY-J/GramSetuAI">GramSetu on GitHub</a></p>
+</div>
+<ul class="bars" aria-label="Weights in the GramSetu credit score">
+<li style="--w:30">Repayment history <b>30%</b></li>
+<li style="--w:25">Income stability <b>25%</b></li>
+<li style="--w:20">Assets owned <b>20%</b></li>
+<li style="--w:15">Community ties <b>15%</b></li>
+<li style="--w:10">Savings habits <b>10%</b></li>
+</ul>
+</article>
+
+<article class="demo">
+<div class="two">
+<div>
+<h3>Grove: does the AI beat its own rules?</h3>
+<p>An Android app where five animal agents invest pretend money in Indian shares, each with its own temperament and ₹25 lakh. Four of them use a language model. Each of those four has a twin that follows the same rules without one, so the gap between them shows whether the AI adds anything.</p>
+<p>On rebalancing days, an agent gets a shortlist of up to 30 shares and nine tools for prices, company accounts, news and its own track record. It argues for and against, then names its picks. Every claim has to cite the tool answer it came from, or it is marked unverified.</p>
+</div>
+<div>
+<p>The model never handles money. Code sizes each order and runs it through a gate before it can fill at the next day's opening price. It checks things like:</p>
+<ul class="lim">
+<li><b>5%</b> of the portfolio in one share</li>
+<li><b>20%</b> in one sector</li>
+<li><b>1%</b> of the portfolio in one order</li>
+<li><b>₹5 lakh</b> of ordinary buying a month</li>
+<li><b>25%</b> fall from the peak, and new buys wait for me</li>
+</ul>
+<p><span class="soon">Code link coming soon</span></p>
+<p class="dim">Around the race there's a news tab, a tracker for my own portfolio, and an assistant that answers questions about any share or agent. About 9,800 lines of Dart, all running on the phone.</p>
+</div>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="The five Grove agents"><table>
+<thead><tr><th>Agent</th><th>What it looks for</th><th>Rebalances</th></tr></thead>
+<tbody>
+<tr><th>Tortoise</th><td>Nothing. It buys a NIFTY 50 fund and holds, as the bar to beat</td><td>Never</td></tr>
+<tr><th>Owl</th><td>Quality: return on equity of 15% or more, low debt, growing profit</td><td>Monthly</td></tr>
+<tr><th>Fox</th><td>Value: cheap on earnings, book value and dividends, after tests for value traps</td><td>Monthly</td></tr>
+<tr><th>Cheetah</th><td>Momentum: strong 12-month trends above the 200-day average</td><td>Weekly</td></tr>
+<tr><th>Falcon</th><td>Owl's businesses, bought only when Cheetah's trend agrees</td><td>Twice a month</td></tr>
+</tbody></table></div>
+</article>
+
+<article class="demo" id="riverstead">
+<div class="two">
+<div>
+<h3>Riverstead: a test village for AI societies</h3>
+<p>An environment for running social experiments on language-model agents. Fifty villagers each have a family, a temperament, memories that fade and a private diary. They farm, trade, argue and vote under a charter of ten rules. I change one thing and watch what spreads.</p>
+<p>The same principle holds here. The model only chooses what a villager tries to do. Code decides what happens, so nobody can talk a field into growing.</p>
+<p>It's built the way a game is, with a tile map, path-finding, seasons, day and night, building interiors and sound. Early versions used free 3D game assets. The current world is pixel art drawn in code.</p>
+</div>
+<div>
+<p><b>The hard part: keeping it alive.</b> A society of agents only tells you something if it lasts. Crops follow the seasons, fish and game breed back at their own rates, wood runs low, roofs leak in storms, and people age, marry, have children and die. A year is 120 days, with four seasons.</p>
+<p>Early versions collapsed in the second winter. On one seed the village fell from 49 people to 29 in a month. I traced every death: all 25 were starvation, not cold. The causes were bugs, not scarcity. A stale action list made every repair fail, so villagers kept retrying it instead of farming. And hungry villagers went fishing or begging instead of sowing the next crop. I fixed both and added a granary, food preserving and help for the starving.</p>
+<ul class="lim">
+<li><b>2 &rarr; 49</b> people after three years on the same seed, before and after the fixes, starting from 50</li>
+<li><b>12,471</b> units of food grown against 9,152 eaten over those three years, with winters living off stores</li>
+<li><b>52</b> actions, 21 skills and 19 roles, in 4,399 lines of code</li>
+</ul>
+<p>These long tests use rule-based villagers, so the economy can be checked across seasons and random seeds before spending GPU time. A second seed ended its three years with 45 people. Runs with the language model use Qwen3.8 27B on Kaggle's T4 GPUs.</p>
+<p><span class="soon">Code link coming soon</span></p>
+</div>
+</div>
+<figure class="shot"><img src="img/riverstead.jpg" width="1440" height="810" loading="lazy" alt="Pixel-art village green seen from above, with villagers and their animals around a fire and a large cooking pot"><figcaption>The village green in the replay viewer. Click anyone to follow them and read their diary.</figcaption></figure>
+</article>
+
+<article class="demo">
+<h3>TabHoarder: a newspaper desk for any page</h3>
+<div class="two">
+<p>A Chrome extension in the side panel. Pick a selection, an area, the whole page or every open tab, then run one of eleven Gemini tools on it, such as summarise, explain, translate or pull out a table. Tools like redacting details or cleaning links run in the browser and send nothing anywhere.</p>
+<p>Every model reply is checked against a schema and the tool's own rules. If it fails, the exact errors go back for one retry, and up to three backup models take over when one is overloaded. Everything you read is filed in a searchable archive. <a href="https://github.com/TEJASKUMAR-REDDY-J/Tabhoarder">GitHub</a></p>
+</div>
+</article>
+
+</div></section>
+</main>
+<footer id="contact"><div class="wrap">
+<h2>Looking for research and engineering roles from 2027</h2>
+<a class="mail" href="mailto:tejaskumar.jaikrishnan@gmail.com">tejaskumar.jaikrishnan@gmail.com</a>
+<div class="row"><a href="https://github.com/TEJASKUMAR-REDDY-J">GitHub</a><a href="https://huggingface.co/Tejaskumar">Hugging Face</a><a href="https://www.linkedin.com/in/tejaskumar-reddy-j-635624290/">LinkedIn</a><a href="https://tejaskumarreddyj.substack.com">Substack</a></div>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

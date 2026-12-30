@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>120B LLM course project · Tejaskumar Reddy J</title>
+<meta name="description" content="Training data for a 120B mixture-of-experts language model, a course project at The School of AI.">
+<meta property="og:title" content="Tejaskumar Reddy J">
+<meta property="og:description" content="157th of 30,000+ in the Amazon ML Challenge, IEEE paper, Nokia research intern. AI agents and language-model training data.">
+<meta name="theme-color" content="#07110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%2307110f' d='M0 0h8v8H0z'/%3E%3Cpath fill='%238ff0c8' d='M1 1h6v2H5v4H3V3H1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Jersey+25&display=swap">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav aria-label="Main"><div class="wrap">
+<a href="index.html">Tejaskumar</a><a href="index.html#experience">Experience</a><a href="era-v5.html" aria-current="page">120B LLM</a><a href="agents.html">Agents</a><a href="research.html">Research</a><a href="competitions.html">Competitions</a><a href="hardware.html">Hardware</a><a href="#contact">Contact</a>
+</div></nav>
+<main id="main">
+<section class="band raised" id="capstone"><div class="wrap">
+<div class="two">
+<h2>Training a 120B model, in public</h2>
+<div>
+<p>This is a course project. It's the capstone of ERA V5, a training course at The School of AI, where twelve student teams work together to train one mixture-of-experts language model from scratch. The size range is 30B to 120B parameters, and 120B is what we're aiming for.</p>
+<p>I'm on Team 1, which turns raw documents into training shards. I also spent a week each with the monitoring and evaluation teams.</p>
+<div class="row"><a class="btn" href="https://training.theschoolofai.in/">Watch the live dashboard</a><a href="https://github.com/theschoolofai/era-v5-lab/pulls?q=is%3Apr+author%3ATEJASKUMAR-REDDY-J">See my pull requests</a></div>
+</div>
+</div>
+
+<figure class="plan">
+<div class="two"><div class="big">10 trillion tokens</div>
+<p>That's the class's data plan. Of those, 7.74 trillion are unique tokens assigned across 89 source packs. Each cell below is 10 billion of them.</p></div>
+<canvas id="plan" role="img" aria-label="Planned unique tokens by type: code 3.99 trillion, English 2.56 trillion, maths 526 billion, science 470 billion, Indian languages 185 billion, code-adjacent text 11 billion"></canvas>
+<figcaption id="key"></figcaption>
+</figure>
+
+<div class="stage">
+<div><b>Rehearsal: done</b><p>1,221 steps on a small test-scale model. Mean loss fell from 8.21 over the first 50 steps to 5.41 over the last 50, and held-out English from 3.19 to 1.77 bits per byte.</p></div>
+<div><b>Data: being tested</b><p>A test on 24 December 2026 finished 48 of 52 parts before it was stopped: 1,850,472,750 tokens kept from 1,853,261 documents.</p></div>
+<div><b>Main run: next</b><p>The 120B run had not started as of 24 December 2026. The dashboard has the current state.</p></div>
+</div>
+
+<h3 class="gap">How the pipeline works</h3>
+</div>
+<canvas id="line" role="img" aria-label="Animation: documents flow through cleaning and tokenizing, then pack into a shard. Bad documents fall out at the cleaner."></canvas>
+<div class="wrap">
+<div class="gates">
+<div><b>21,453</b><span>documents in</span></div>
+<div><b class="no">645</b><span>dropped by the cleaner</span></div>
+<div><b>35.25M</b><span>tokens out</span></div>
+<div><b class="yes">1 shard</b><span>141 MB, verified</span></div>
+</div>
+<p class="src">Counts from one real batch on the course's public dashboard, 15 December 2026. The picture is a sketch and drops more than real life.</p>
+<ol class="steps">
+<li><b>Pin the source</b><p>Every file in the queue is fixed by revision, size and SHA-256. One frozen manifest names the code, cleaner, dictionary and encoder for the whole run.</p></li>
+<li><b>Download and check</b><p>A worker fetches a part and confirms its size and hash. The next part downloads while this one is processed.</p></li>
+<li><b>Clean</b><p>Rules repair broken encoding, drop boilerplate and mask personal details and secrets. Each rule is tested for harm on documents that readers marked clean.</p></li>
+<li><b>Tokenize</b><p>A Rust encoder uses a dictionary of 1,287,967 entries: a 131,072-token base vocabulary, a million longer units, and extra rows for Indian scripts.</p></li>
+<li><b>Shard</b><p>Whole documents are packed as 32-bit ids, with an end marker after each and a manifest describing the file.</p></li>
+<li><b>Prove it, then delete</b><p>The upload is read back from S3 and its hash compared. Only then does the raw data go. A restart skips the parts already proven.</p></li>
+</ol>
+
+<div class="two gap">
+<div class="stick">
+<h3>What I did</h3>
+<p>38 merged pull requests as of 24 December 2026: 24 in the main repository and 14 in my team's. Most of it is the unglamorous part, making sure a shard is exactly what it claims to be.</p>
+<dl class="nums">
+<div><dt>1,412</dt><dd>sick code files repaired rather than thrown away, with 0.00% harm to clean files</dd></div>
+<div><dt>820 of 820</dt><dd>random documents decoded back exactly, across 41 shards</dd></div>
+<div><dt>449,269</dt><dd>documents proving a faster cleaner changed nothing</dd></div>
+<div><dt>167</dt><dd>cleaning decisions on candidate data packs reviewed: 127 to go ahead, 29 needing changes, 11 blocked</dd></div>
+<div><dt>313</dt><dd>labelled documents replayed through the cleaner rule by rule, to trace the team's 30 audit findings to their causes</dd></div>
+</dl>
+</div>
+<ul class="work">
+<li><b>Diagnosed bad data and wrote medicines for it, instead of throwing it away</b><p>The course treats raw data like a patient. I read 500 Go files in full and labelled every "disease", from leftover scraper tags and licence headers to placeholder names, generated files and leaked secrets. Then I wrote a "medicine" for each: a small rule that repairs a document, or drops it only when it can't be saved. Every medicine had to pass a harm test, changing no more than 1% of documents that readers had marked clean (<a href="https://github.com/theschoolofai/era-v5-lab/pull/73">#73</a>).</p></li>
+<li><b>Turned 59 candidate rules into one sheet for five languages</b><p>I compared every medicine the class had proposed for code and kept the 25 that cured the most. Across the Go, Rust, JavaScript, Java and C++ packs, it repaired 1,412 files and dropped only 161, reaching 1,566 of the 1,636 files that readers had labelled sick. It changed none of the 450 clean reference files, a harm rate of 0.00% in every language. I then made it the first generated cleaner, with one function per disease, unit tests and a guide for adding medicines.</p></li>
+<li><b>Designed the shard format</b><p>File layout, manifest and writer (<a href="https://github.com/theschoolofai/era-v5-lab/pull/358">#358</a>), then pinned it to the frozen tokenizer. Shards roll over at a set size, and publishing survives being killed and restarted. I later checked the writer and verifier against a vocabulary of 1,131,084 ids (<a href="https://github.com/theschoolofai/era-v5-lab/pull/1505">#1505</a>).</p></li>
+<li><b>Made it safe to delete raw data</b><p>Checks on every part, plus reading each upload back from S3 before its source is removed (<a href="https://github.com/theschoolofai/era-v5-lab/pull/1337">#1337</a>). A run that mixes two dictionaries or encoders now refuses to continue (<a href="https://github.com/theschoolofai/era-v5-lab/pull/2006">#2006</a>).</p></li>
+<li><b>Sped up the cleaner without changing its output</b><p>One slow rule for English web text now runs 7.2–8.6× faster, and one for Hindi 2.7–6.1×, depending on the machine. The whole cleaning stage got 1.18× to 1.43× faster on the three packs measured on my laptop (<a href="https://github.com/theschoolofai/era-v5-lab/pull/1849">#1849</a>).</p></li>
+<li><b>Audited the cleaner by reading</b><p>I later read 35 English web documents in full, before and after cleaning. That reading turned up five cleaner bugs.</p></li>
+<li><b>Tested how the cleaner hides private data</b><p>For candidate packs, I tightened the rules that mask passwords and contact details in code and shell commands, while leaving placeholders such as <code>${db.password}</code> alone (<a href="https://github.com/patilvijay23/era-v5-lab/pull/101">team #101</a>).</p></li>
+<li><b>Worked out whether we had enough data</b><p>For an earlier 20-trillion-token plan, I compared supply with demand for each type of text (<a href="https://github.com/theschoolofai/era-v5-lab/pull/959">#959</a>). English and science were covered. Code and maths fell short, and Indian languages had 144 billion unique tokens against the 400 billion needed, a gap of 256 billion even with each token read four times.</p></li>
+<li><b>Looked for leaked test questions</b><p>With the evaluation team, I checked six shards for benchmark text and planted markers, and found none (<a href="https://github.com/theschoolofai/era-v5-lab/pull/627">#627</a>).</p></li>
+<li><b>Counted dead experts</b><p>With the monitoring team, I added a metric that shows when parts of the mixture-of-experts model stop being used (<a href="https://github.com/theschoolofai/era-v5-lab/pull/248">#248</a>).</p></li>
+</ul>
+</div>
+
+<div class="two gap">
+<div><h3>What the class has achieved</h3>
+<p>149 people have contributed 3,560 commits since late October 2026. These results belong to everyone.</p></div>
+<ul class="work">
+<li><b>A tokenizer that treats Indian languages fairly</b><p>The frozen vocabulary needs 24.81% fewer tokens per word on average than the baseline, across the Indian languages in the FLORES test set.</p></li>
+<li><b>A first corpus</b><p>3.65 billion tokens from 33 packs, cleaned and sharded.</p></li>
+<li><b>A cluster setup that survives failure</b><p>44 of 44 failure drills passed in a simulated Slurm cluster.</p></li>
+</ul>
+</div>
+
+<h3 class="gap">The labs that led here</h3>
+<p class="dim">Before the capstone, each session had its own build. These are mine. <span class="soon">Code link coming soon</span></p>
+<ul class="labs">
+<li><b>50×</b><div><strong>Less activation memory</strong><p>A reversible 20M-parameter model at 16 layers: 226.89 MiB down to 4.51, in exchange for some extra compute.</p></div></li>
+<li><b>38×</b><div><strong>Less memory per GPU</strong><p>ZeRO rebuilt on 32 virtual GPUs: 77.29 MiB down to 2.02 at rest, with the same loss to six decimals.</p></div></li>
+<li><b>96.72%</b><div><strong>Of 10M Telugu tokens kept</strong><p>An eight-stage cleaning pipeline with hand-written near-duplicate detection.</p></div></li>
+<li><b>4 scripts</b><div><strong>One small tokenizer</strong><p>10,000 tokens shared fairly by English, Hindi, Telugu and Marathi, at 1.24 to 1.39 tokens per word.</p></div></li>
+<li><b>0</b><div><strong>Change on conversion</strong><p>A dense model turned into a mixture of experts whose outputs matched the original exactly before training went on.</p></div></li>
+<li><b>12 of 12</b><div><strong>Replayable training data</strong><p>A data system that can crash, resume, replay and fork, and always serves the same batch. All 12 requirements met.</p></div></li>
+<li><b>Bit for bit</b><div><strong>Adam by hand</strong><p>An optimizer written from the equations that ends on the same weights as PyTorch's.</p></div></li>
+<li><b>50</b><div><strong>Attention mechanisms</strong><p>Explained on one timeline. <a href="https://attention-timeline.vercel.app">Open the timeline</a></p></div></li>
+</ul>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap">
+<h2>Looking for research and engineering roles from 2027</h2>
+<a class="mail" href="mailto:tejaskumar.jaikrishnan@gmail.com">tejaskumar.jaikrishnan@gmail.com</a>
+<div class="row"><a href="https://github.com/TEJASKUMAR-REDDY-J">GitHub</a><a href="https://huggingface.co/Tejaskumar">Hugging Face</a><a href="https://www.linkedin.com/in/tejaskumar-reddy-j-635624290/">LinkedIn</a><a href="https://tejaskumarreddyj.substack.com">Substack</a></div>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

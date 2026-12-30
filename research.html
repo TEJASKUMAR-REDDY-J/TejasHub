@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research · Tejaskumar Reddy J</title>
+<meta name="description" content="An open dataset for world models, a 47-dataset study of learned models, Kolmo and an IEEE paper.">
+<meta property="og:title" content="Tejaskumar Reddy J">
+<meta property="og:description" content="157th of 30,000+ in the Amazon ML Challenge, IEEE paper, Nokia research intern. AI agents and language-model training data.">
+<meta name="theme-color" content="#07110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%2307110f' d='M0 0h8v8H0z'/%3E%3Cpath fill='%238ff0c8' d='M1 1h6v2H5v4H3V3H1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Jersey+25&display=swap">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav aria-label="Main"><div class="wrap">
+<a href="index.html">Tejaskumar</a><a href="index.html#experience">Experience</a><a href="era-v5.html">120B LLM</a><a href="agents.html">Agents</a><a href="research.html" aria-current="page">Research</a><a href="competitions.html">Competitions</a><a href="hardware.html">Hardware</a><a href="#contact">Contact</a>
+</div></nav>
+<main id="main">
+<section class="band raised" id="dataset"><div class="wrap">
+<div class="two">
+<h2>3.9 billion tokens of invented physics</h2>
+<div class="dl"><b>3,452</b><span>downloads so far, as of 30 December 2026</span></div>
+<div>
+<p>Emergent NCA Sequences 5M is an open dataset I made to ask one question: does a sequence model learn the rule behind what it sees, or just memorise the pictures?</p>
+<p>Each sequence is a small grid world run by a neural cellular automaton, a tiny network with frozen random weights that updates every cell from its neighbours. Nothing in it comes from the internet, so there's nothing for a model to have seen before.</p>
+<p>It also suits model-based reinforcement learning. An agent that plans ahead needs a model of how its world changes, and these sequences train exactly that part. The scores for activity, complexity and entropy can be shaped into rewards.</p>
+<div class="row"><a class="btn" href="https://huggingface.co/datasets/Tejaskumar/Emergent-NCA-Sequences-5M">Open it on Hugging Face</a><span class="dim">MIT licence</span></div>
+</div>
+</div>
+<figure>
+<div class="frames"><div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAoBAMAAAB3OwUkAAAAGFBMVEXW/+6P8MhPw6EvnIYkeGocWk4UOjIMGxjcEWa2AAACfElEQVR42h2SS5vaOBBFL1KptHWY+Xq2mq+JZ6v00GarADFbpxucbQF+bDU8zN+fItZOKllV51yILBYWKfXNUZAyAnIOHTrUbOzLFTXIhRRDObXWAUN0NOKR/8uV5Ay0oEUN3WdmfErcrtDTKuKRZgLE2Y3O3eYrqqY8gZbe9ncgFM3qJkM90isK0Bic+ZEfqNjncez40eMmc0wYCMJwdTLuefadPJFjvFvugf2Ar4zCd3kaYlPoX6efAyMyt2yWQCFoyxIinHGAlcTIKBi/vx0Zn/iErffGTPtig4/OTh2Rre1VwHhoUc7S6MUWhmHLZUKMM6VjfUQvm6uLWgeZcPkOZ2F0fcQWfybQcBrm8DnkFztMxGM5VNmDDzHeEe5398p/0wUVqEM864yskKd/h4dyEQssM+ZnMxQ0qA0k5r7uwukchOLap3DxKKfMeuovNpPleGYY+6yVQHb2CBmCagE+c3olwDsMVeqMHSRO7zY57JwKxk2bwrs2esIOLkBurM7ygXAb0O8BhW0Fm5+yfkL75ArpkGqxbzXMcDcZS9hWWUNaP49PV8HNUEQPsqB6lmKU3KVZRh+vGhZ8pLGpNUWVxzaVJv/y3ef4+ayWsE+SdabzMThWyMq2lvS4RtgJBHY78yNe4E9KfW2Z0y7+s8F9pdHDOtmn2ODZh+1DPeOkfYRXQxHottjZhgRnvvU5p8ZpivCFO6Qxc09v+Euwh7JoGLr7pnMwF7MFjtPxCHPNBKdR3AohxSp2KpnUZtNii70Pf+RF3uMFsoAvqV57bah5twEvq8lb8XPgixIS2DSm0zrQ7Bt8ay+DwjdB9ehjKx2ZGIfOJPik8Yr/Aza3lhfcLDLBAAAAAElFTkSuQmCC" width="44" height="40" alt="Frame 0 of the sequence"><span>Step 0</span></div><div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAoBAMAAAB3OwUkAAAAGFBMVEXW/+6P8MhPw6EvnIYkeGocWk4UOjIMGxjcEWa2AAAB0klEQVR42i1Ty3XcMAzkyekgLkEdxAXEj2ggT7wnJObsXRJoPzNYvz1IAsH5Adt8xjwn7s/+Z3Vfq/fbZ2+I3PEAwgMJPwkgV/PkQbCYejk7kfxsfKjmDvzNPAGP2KeNC3HyjsQ48SAG+89pSOel1P0YO0gScawZYsRAQa5MAfOsGetZvKxksoHcS93EJu8hGLWBOmM046U02+TkcZpuebJbvW9UmdKMJ/0kBZ7Np6R4CovA9NuMfn2KBzm2ngzjq8EYQqeQCbMSyLKwyTVRCSHnS7nRZXxLFkx9iFJc2BFlSMxDF9oI+mFJIFTohgFQYKVx6DDlEmWV2F75K0hk7wXNqEZBim0Jmq/7KBPlXXxPlCBOx3+z/HTq3w9dpyRXspx8nVe6RVDQsw1RFam+kwKFxbwFXRbrp1nGEeUX8MHb1cd+l0uDw5w9eX1ULi6RzDvzvZS9TIF7UN1pLjy8TqzHda1Wm/BT9egvOwzGG1O4OY/YweEuZSWCpnSZqDR+e3+GNrYgQ0sTWLUkXNzGGFCOEEu7yK47uGyHSn+9pnPVwsBSLmuCPzSdq4sAPbTImDUgrVltD82ZZglJxbwRW0vtjLFhUrTzr+Pm2//tmI7P/h9DinOnmtyqiwAAAABJRU5ErkJggg==" width="44" height="40" alt="Frame 16 of the sequence"><span>Step 16</span></div><div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAoBAMAAAB3OwUkAAAAGFBMVEXW/+6P8MhPw6EvnIYkeGocWk4UOjIMGxjcEWa2AAACE0lEQVR42iVTS27bQAydRYHeIL5AG18g1RygsGYbVLG4bWoNubU9It/1+6goRmDTJN+PLthW3U6YL9uHXtduHWvfrsUgCIgAFUD4jnxKh405Qu/8IiIGpuZzFGHn4hxQlneMa8Ty+eASD3PsX726tIBZKz0mQGzgLhMGSxxk+WxoMEWPhDJUjTAr1k3JxoLlsIDf2O5FYn5ifhPYFKuFQYWvwrawFXughnBtUBCsbBLni5hzfqBeu4O8rDQCvQS+c2HrHWMgVmXZkjAdMJLjG+M6G0Wbc9mNb1mvnCGj11Y8DQp9plPqO1FTFMVz2Qo5/MsPoHkopBZ/I1aQwyr2Ss1yZjkVssu9+qAS2B+CFOXoFb175axcKeU95RAezVttSjBRN3pMqyT8cM6Vc19/PuWSDoZDEfQD9P41u8rjHe2gvlw47Kj8170cQW/EtUM/h3YsUn4aVZFfQjNl1PYxCQrDo6tsVPsy6zPTK+dm0TRhyegtr+K24FSy5dsK3CvSJmJnJf0+njy5LLocx2bh/164OJuYMTDDLmnsnKx+CwPg4/U4lzKWx014bnN0Lr+1jdX1IHjjznEAuq3xWCLTCVqsNUnrZs+0hjdcCI6XzEpSluuGdKHQZmVkqFyQI8P0xCx5mimBSZ6SQ15ayjEVk5S0EdUz2F95EBRlLaUO1fixUVXkr4H6+IsKnbzpPrTrHqqX/7K2aRWWP2CtAAAAAElFTkSuQmCC" width="44" height="40" alt="Frame 32 of the sequence"><span>Step 32</span></div><div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAoBAMAAAB3OwUkAAAAGFBMVEXW/+6P8MhPw6EvnIYkeGocWk4UOjIMGxjcEWa2AAACI0lEQVR42h1Sy47bMAwUUBT7B90PKLa5F2h0Lbrr6LwPm9fFOtJck0ji/H6HEWDYpkjOg0z0rV0IX/yjbi8L0Pz8tSbwHT6pY727vzqNnKmw1EPjp+KYG52/87UxDYI/6c7mVNBPukZLqtBFVPo+n8GisoJkVVkWqcplBWwjsyCLkt3WFrCDHXMV5PjTmrk6iY3fyOuu90ys+vEnIR/fNnfw0zCZzkd9b1Z8qPexELkakb7oRaSu5oFqQR+CfNBXAw8iVJazgpwGpDp166FQSe7venSVvhdW9mfmXq2IoE5rSDeRi/Rwa+H73QAy4eYv0uhHt+Eo3EGMnNSoNfeN2wyIwyxBJWX+6SxFHubZ1UKCGEx2nsuzfMvdLFNV/oYivyUKxeirPIFDb0FyznAwGmfn6CZKmo5gfEp5SD9khzHL9PT6t4v2bOzNa2AC86Ere40psKr9I5ccXnUk3KciDTPjrnwZH8ZUecARohOWWR2+C8YSdH7JzRFuQMBTU3tI6oHM3YXWY8TCVCCNSu+zxsrdd2I9XENO9tY6gopwldlR/ITU5vlyR4uy2LjQLvE7DdFvqsuKb44hKvK7SKxWaR4HZdV0u2ffmqNuGzTvM7/cTHO5piAg2loH9bHp5/wDXFIFj1r3RSqVzw0Vj1KpGcw5Q9+jrw2KBs0EC4+fNPth80MVUuri3Rva6Z9YTenyDZfxiVNquJw0G5eLbZR99yHZy3/kv2a+i/r22gAAAABJRU5ErkJggg==" width="44" height="40" alt="Frame 48 of the sequence"><span>Step 48</span></div><i aria-hidden="true">?</i><div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAoBAMAAAB3OwUkAAAAGFBMVEXW/+6P8MhPw6EvnIYkeGocWk4UOjIMGxjcEWa2AAACJUlEQVR42iVTS1LlMAz0argBHICqyZ6C+AIkXs+b96wtVGJrC8+W+vrTYjapimK1+5ekXdxv/bCnrW2XszZ1v/SkGIYJuEO0v+3X6cBr6gA6pLgr7jv66VjrmqDQR4GLOfxBP5YuaEio/NCgBbfOtSba9F6SLtLhGwrByuropfnkaegAV6or7yoqN4Mv6YB2bH66eLBRovWiJGgQ40nng2yIJgNJ2zgEWm/rleh+gWsFCHKS3sQGtO5CMup9JEd7nzkPb+jkhz5oRk/yeDiVuk7MT26459E97ZhXbKqK81tbkzswdiUI6fYbQim3LCuBkMQW/WEcPHz2qkE+YWmEoFbhGBmHTr4lVQvtMet3tTHV/E6VdES5Hs7mkwi84CsnSEa41Hib8dmmCrG3jqfejIfCwGBj0Of0sVvh64r5CqyFAn6YKMVChMSn67IoStWTcoRhTh2j7VxHoLQcflc7iavbweFbuChP36n88DB/CT0aObA0SLy3Us3qxfe/HkF33pVctTJ7wWCMjOlK9iisj5tX2oyQqFhZI9ypsha2gdpNTZhGtrXmJKtYDtNfGNIaUmlQSdsE0Z65ID6yL/+psFXhL+3ujwit75ZlzuSROWh6Jn+LauLTkE5yizFtxyHWfTGdn0wHucbsS432aY4z9KT92Z39pLqByAHSFfE3dGPVKUvYCeZ3XjjeZ42KBHOawZ9H7cEj+W7le/9gi3+5/r6avaK1f8kaYz1lkN+LAAAAAElFTkSuQmCC" width="44" height="40" alt="Frame 112 of the sequence"><span>Step 112</span></div></div>
+<figcaption>Real frames from one sequence, a 44 by 40 grid. Given the first four, predict the fifth, 64 steps later. About 83% of cells change in that gap, so copying the last frame doesn't work.</figcaption>
+</figure>
+<dl class="nums wide">
+<div><dt>10,023</dt><dd>sequences, each 500 frames long</dd></div>
+<div><dt>5.01M</dt><dd>frames in total</dd></div>
+<div><dt>32</dt><dd>tokens in one vocabulary shared by every sequence, so a token means the same thing everywhere</dd></div>
+<div><dt>8 to 48</dt><dd>cells per side, to test whether a model copes with sizes it hasn't seen</dd></div>
+</dl>
+<div class="two gap">
+<p>Every cell holds 16 hidden numbers. I grouped those states into 32 clusters and gave each cell the label of its nearest one, which turns continuous motion into text a transformer can read.</p>
+<p>Sequences that were too static or too noisy were filtered out by how well they compress. Only 7 of the 10,023 are fully static. Each comes with labels for activity, complexity and entropy, and the generator is included so anyone can make more.</p>
+</div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+<div class="two"><h2>Knowing when to trust a learned model</h2>
+<p>Neural networks can stand in for slow simulations, right up until they quietly stop being right. Most of my research asks when that happens and how to see it coming.</p></div>
+
+<article class="demo two" id="study">
+<div>
+<h3>Which model will work, before you train it?</h3>
+<p>I ran eight families of method on 47 datasets from 13 fields, from chaotic systems to sensor and medical data. The choice of architecture turned out to matter far less than the data: picking the best method over the second best gained a median of 0.038 R², while the best possible score differed by 1.232 between datasets.</p>
+<p>That ceiling can be estimated with no training at all. I turned the idea into a selector that picks a model family from seven properties of the data. It beat every fixed choice, even on whole fields it had never seen.</p>
+<p><a href="https://github.com/TEJASKUMAR-REDDY-J/neural-surrogates-dynsys">Results and paper draft on GitHub</a></p>
+</div>
+<dl class="nums">
+<div><dt>47 × 8</dt><dd>datasets and method families, each run on three seeds</dd></div>
+<div><dt>−0.87</dt><dd>rank correlation between the estimated noise floor and the best score any method reached</dd></div>
+<div><dt>0.038</dt><dd>average R² lost by the selector on unseen fields, against 0.063 for the best fixed choice</dd></div>
+</dl>
+</article>
+
+<article class="demo two">
+<div>
+<h3>Kolmo: a physics lab that keeps AI honest</h3>
+<p>Drop in a photo of a car, type "car", and Kolmo cuts it out with Meta's SAM 3.1 and runs air past it in a real fluid solver. Then it trains small neural models to predict the same physics and measures how many steps they last before they drift.</p>
+<p>When a model starts to slip, a hybrid mode hands control back to the solver. A research agent can plan a study, run it and write it up, and any number it can't trace to a measurement is marked unverified. I built it for a Meta AI hackathon, and all of it runs on a laptop CPU.</p>
+<p><a href="https://github.com/TEJASKUMAR-REDDY-J/Kolmo">Kolmo on GitHub</a></p>
+</div>
+<ul class="work">
+<li><b>Solvers checked against exact answers</b><p>Errors around one part in 100,000 on two flows with known solutions, written in JAX.</p></li>
+<li><b>Four kinds of neural model, compared fairly</b><p>A convolutional network, a Fourier neural operator, a JEPA-style latent world model and a hybrid cellular automaton, on the same unseen starting points.</p></li>
+<li><b>More than air</b><p>Type in an equation and it builds the solver. Heat plumes, cyclones on a spinning planet, chemical patterns and separating mixtures are one click away.</p></li>
+</ul>
+</article>
+
+<ul class="more">
+<li id="paper"><b>Cancer detection from scent molecules</b><p>Bladder cancer diagnosis from volatile compounds in 305 patient samples. I owned it from raw data to paper, cutting 49 features to 15 and reaching 91.7% accuracy. Published at the 17th IEEE CICN, NIT Goa. <a href="https://ieeexplore.ieee.org/document/11368008/">Read the paper</a></p></li>
+</ul>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap">
+<h2>Looking for research and engineering roles from 2027</h2>
+<a class="mail" href="mailto:tejaskumar.jaikrishnan@gmail.com">tejaskumar.jaikrishnan@gmail.com</a>
+<div class="row"><a href="https://github.com/TEJASKUMAR-REDDY-J">GitHub</a><a href="https://huggingface.co/Tejaskumar">Hugging Face</a><a href="https://www.linkedin.com/in/tejaskumar-reddy-j-635624290/">LinkedIn</a><a href="https://tejaskumarreddyj.substack.com">Substack</a></div>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
