@@ -386,14 +386,14 @@ footer :focus-visible{outline-color:#04120d}
 <p>It's built the way a game is, with a tile map, path-finding, seasons, day and night, building interiors and sound. Early versions used free 3D game assets. The current world is pixel art drawn in code.</p>
 </div>
 <div>
-<p><b>The hard part: keeping it alive.</b> A society of agents only tells you something if it doesn't starve by its second winter. Food grows by season, fish and game breed back at their own rates, wood runs low, roofs leak in storms, and people age, marry, have children and die.</p>
-<p>Early runs collapsed in the second winter. I traced the deaths one by one, found the causes, such as a repair action that silently failed and a hunger trap that kept weak villagers from eating, and fixed them. After those fixes, two three-year test runs, each 360 days long, ended with 49 and 45 of the 50 villagers alive.</p>
+<p><b>The hard part: keeping it alive.</b> A society of agents only tells you something if it lasts. Crops follow the seasons, fish and game breed back at their own rates, wood runs low, roofs leak in storms, and people age, marry, have children and die. A year is 120 days, with four seasons.</p>
+<p>Early versions collapsed in the second winter. On one seed the village fell from 49 people to 29 in a month. I traced every death: all 25 were starvation, not cold. The causes were bugs, not scarcity. A stale action list made every repair fail, so villagers kept retrying it instead of farming. And hungry villagers went fishing or begging instead of sowing the next crop. I fixed both and added a granary, food preserving and help for the starving.</p>
 <ul class="lim">
-<li><b>120</b> days to a year, with four seasons</li>
-<li><b>21</b> skills that gate who can do which work</li>
-<li><b>8,264</b> events in one 30-day run, all replayable</li>
+<li><b>2 &rarr; 49</b> people after three years on the same seed, before and after the fixes, starting from 50</li>
+<li><b>12,471</b> units of food grown against 9,152 eaten over those three years, with winters living off stores</li>
+<li><b>52</b> actions, 21 skills and 19 roles, in 4,399 lines of code</li>
 </ul>
-<p>A rule-based brain stands in for the model, to test that the economy holds up over seasons and random seeds before spending GPU time. Full runs use Qwen3.8 27B on two Kaggle GPUs.</p>
+<p>These long tests use rule-based villagers, so the economy can be checked across seasons and random seeds before spending GPU time. A second seed ended its three years with 45 people. Runs with the language model use Qwen3.8 27B on Kaggle's T4 GPUs.</p>
 </div>
 </div>
 <figure class="shot"><img src="img/riverstead.jpg" width="1440" height="810" loading="lazy" alt="Pixel-art village green seen from above, with villagers and their animals around a fire and a large cooking pot"><figcaption>The village green in the replay viewer. Click anyone to follow them and read their diary.</figcaption></figure>
