@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tejaskumar Reddy J</title>
+<meta name="description" content="Tejaskumar Reddy J builds AI agents whose limits live in code, and works on training data for a course's 120B language model.">
+<meta property="og:title" content="Tejaskumar Reddy J">
+<meta property="og:description" content="157th of 30,000+ in the Amazon ML Challenge, IEEE paper, Nokia research intern. AI agents and language-model training data.">
+<meta name="theme-color" content="#07110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%2307110f' d='M0 0h8v8H0z'/%3E%3Cpath fill='%238ff0c8' d='M1 1h6v2H5v4H3V3H1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Jersey+25&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07110f;--up:#0c1b18;--line:#1d3530;--ink:#e8f3ee;--dim:#9db5ad;--mint:#8ff0c8;--teal:#2f9c86;--coral:#ff7256;--px:"Jersey 25",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--mint);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+h1,h2,h3{font-family:var(--px);font-weight:400;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(56px,7.2vw,100px);line-height:.82}
+h2{font-size:clamp(44px,5.6vw,76px)}
+h3{font-size:clamp(32px,3.1vw,42px)}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+.dim{color:var(--dim)}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(72px,10vw,136px)}
+.raised{background:var(--up)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--mint);color:var(--bg);padding:10px 16px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:clamp(14px,3vw,34px);min-height:58px}
+nav a{color:var(--ink);text-decoration:none;font-size:16px;padding-block:14px}
+nav a:hover{color:var(--mint)}
+nav a:first-child{font:400 30px var(--px);margin-right:auto}
+
+.hero .wrap{padding-block:clamp(28px,4.4vh,56px) clamp(40px,6vh,72px)}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 5vw;align-items:center}
+.who p{font-size:18px;line-height:1.5}.who .row{margin-top:18px;gap:10px 24px}
+.board{list-style:none;margin:clamp(24px,4vh,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.board a{display:block;height:100%;padding:18px 18px 20px;background:var(--up);border-top:6px solid var(--teal);color:var(--ink);text-decoration:none}
+.board a:hover{background:var(--line);border-color:var(--mint)}
+.board b{display:block;font:400 clamp(36px,3.4vw,46px)/.95 var(--px);color:var(--mint)}
+.board span{display:block;margin-top:8px;font-size:16px;line-height:1.4}
+.dl{margin-top:28px;border-left:6px solid var(--mint);padding:6px 0 6px 18px}.dl b{display:block;font:400 clamp(64px,8vw,112px)/.9 var(--px);color:var(--mint)}.dl span{color:var(--dim)}
+.top{margin-bottom:clamp(32px,4vw,56px)}
+.shot{margin-top:36px}.shot img{width:100%;height:auto;display:block}
+#line{display:block;width:100%;height:clamp(270px,40vh,430px);margin-top:clamp(20px,3vw,40px);}
+.gates{display:grid;grid-template-columns:27fr 25fr 24fr 24fr;border-top:2px solid var(--line);padding-top:14px}
+.gates b{display:block;font:400 clamp(30px,3.6vw,48px)/1 var(--px)}
+.gates span{font-size:15px;color:var(--dim);line-height:1.35;display:block;padding-right:10px}
+.src{font-size:15px;color:var(--dim);padding-block:18px 24px;max-width:80ch}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(36px,6vw,88px);align-items:start}
+.two>div>*+*{margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--mint);color:#04120d;border:0;font:600 17px Onest,system-ui,sans-serif;text-decoration:none;cursor:pointer;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
+.btn:hover{background:#c5ffe6}.btn:active{transform:translateY(2px)}
+.btn.q{background:var(--line);color:var(--ink)}.btn.q:hover{background:#2b4c45}
+.btn[aria-disabled=true]{background:#4b231b;color:#ffd3c9}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-block:clamp(36px,5vw,60px);gap:0 20px}
+.stage div{border-top:8px solid var(--line);padding-top:14px}
+.stage div:nth-child(1){border-color:var(--mint)}
+.stage div:nth-child(2){border-image:repeating-linear-gradient(90deg,var(--mint) 0 8px,var(--teal) 8px 16px) 8}
+.stage b{font:400 30px/1.05 var(--px);display:block;margin-bottom:6px}
+.stage p{font-size:16px;color:var(--dim)}
+
+.work{list-style:none;margin:0;padding:0}
+.work li{padding-block:16px;border-top:2px solid var(--line)}
+.work li:last-child{border-bottom:2px solid var(--line)}
+.work b{font-weight:600}
+.work p{color:var(--dim);font-size:16px}
+
+.no{color:var(--coral)}.yes{color:var(--mint)}
+
+.demo{padding-block:clamp(48px,6vw,84px);border-top:2px solid var(--line)}
+.demo:first-of-type{margin-top:clamp(40px,5vw,72px)}
+.big{font:400 clamp(46px,5.6vw,72px)/.95 var(--px);font-variant-numeric:tabular-nums}
+figure{margin:0}
+figcaption{font-size:16px;color:var(--dim);margin-top:14px;max-width:80ch}
+.gap{margin-top:clamp(56px,7vw,96px)}
+h3.gap+p{margin-top:14px}
+.plan{margin-top:clamp(48px,6vw,80px)}
+#plan{display:block;width:100%;height:clamp(200px,24vw,300px);margin-top:28px}
+#key{display:flex;flex-wrap:wrap;gap:8px 28px;max-width:none}
+#key i{display:inline-block;width:14px;height:14px;margin-right:9px}#key b{color:var(--ink);font-weight:600}
+.steps{list-style:none;counter-reset:s;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,3.5vw,52px)}
+.steps li{counter-increment:s;border-top:8px solid var(--teal);padding-top:14px}
+.steps li:last-child{border-color:var(--mint)}
+.steps b{font:400 30px/1.05 var(--px);display:block;margin-bottom:6px}.steps b::before{content:counter(s) ". "}
+.steps p{font-size:16px;color:var(--dim)}
+.nums{margin:28px 0 0}.nums div+div{margin-top:18px}
+.nums dt{font:400 clamp(38px,4vw,54px)/1 var(--px);color:var(--mint)}
+.nums dd{margin:2px 0 0;color:var(--dim);font-size:16px;max-width:42ch}
+.nums.wide{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,44px);margin-top:clamp(40px,5vw,64px)}.nums.wide div{margin:0}
+.labs{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(36px,6vw,88px)}
+.labs li{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:20px;border-top:2px solid var(--line);padding-block:18px}
+.labs li>b{font:400 clamp(30px,2.8vw,38px)/1 var(--px);color:var(--mint)}
+.labs strong{font-weight:600}.labs p{font-size:16px;color:var(--dim)}
+.demo.two>div>*+*,.demo .two>div>*+*{margin-top:18px}
+.lim{list-style:none;margin:0;padding:0}.lim li{border-top:1px solid var(--line);padding-block:8px;display:grid;grid-template-columns:5em 1fr;gap:14px;align-items:center}
+.lim b{font:400 28px/1 var(--px);color:var(--mint)}
+.scroll{overflow-x:auto;margin-top:36px}
+table{border-collapse:collapse;width:100%;min-width:560px;text-align:left}
+td,th{padding:13px 24px 13px 0;border-top:2px solid var(--line);vertical-align:top;font-weight:400}
+thead th{color:var(--dim);font-size:16px;border:0}tbody th{font:400 28px/1.1 var(--px)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.shots img{width:100%;height:auto;display:block}.shots figcaption{grid-column:1/-1;margin:0}
+.bars{list-style:none;margin:0;padding:0}.bars li{display:flex;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.bars b{font-weight:600}.bars li::after{content:"";flex-basis:100%;height:22px;margin-top:6px;background:repeating-linear-gradient(90deg,var(--mint) 0 9px,transparent 9px 12px) 0/calc(var(--w)*1%*10/3) 100% no-repeat}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 24px minmax(0,1fr);gap:12px;margin-top:clamp(40px,5vw,64px);align-items:end}
+.frames img{width:100%;height:auto;display:block;image-rendering:pixelated}.frames span{font-size:16px;color:var(--dim);display:block;margin-top:8px}
+.frames i{align-self:center;font:400 40px/1 var(--px);color:var(--mint);text-align:center}
+.frames div:last-child img{outline:4px solid var(--mint);outline-offset:4px}
+#teams{display:block;width:100%;height:clamp(300px,46vh,460px);margin-top:36px}
+
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(36px,6vw,88px);list-style:none;margin:36px 0 0;padding:0}
+.more li{border-top:2px solid var(--line);padding-block:20px}
+.more b{font:400 30px var(--px);display:block;margin-bottom:4px}
+.more p{font-size:16px;color:var(--dim)}
+
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:4px 40px;padding-block:22px;border-top:2px solid var(--line)}
+.job h3{font-size:32px}.job span{color:var(--dim);font-size:16px}
+.job>div>*+*{margin-top:8px}
+.kit{margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(36px,6vw,88px)}
+.kit div{border-top:2px solid var(--line);padding-block:16px}.kit dt{font-weight:600}.kit dd{margin:4px 0 0;color:var(--dim)}
+.px{width:100%;height:auto;display:block;image-rendering:pixelated}
+footer{background:var(--mint);color:#04120d}
+footer .wrap{padding-block:clamp(56px,8vw,104px)}
+footer a{color:#04120d}
+footer .mail{font:400 clamp(22px,4.8vw,64px)/1.05 var(--px);display:inline-block;margin-block:26px;overflow-wrap:anywhere}
+footer .row{gap:8px 28px;font-weight:500}footer .row a{padding-block:10px}
+footer :focus-visible{outline-color:#04120d}
+
+@media(min-width:821px){.stick{position:sticky;top:96px}}
+@media(max-width:1000px){nav a.opt{display:none}}
+@media(max-width:820px){
+ .who,.two,.more,.labs,.kit{grid-template-columns:minmax(0,1fr)}
+ .job{grid-template-columns:minmax(0,1fr)}
+ nav a:not(:first-child){font-size:15px}
+ nav a.opt{display:none}
+ .steps,.nums.wide,.board{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .stage,.steps{grid-template-columns:minmax(0,1fr);gap:22px}
+ .labs li{grid-template-columns:minmax(0,1fr);gap:4px}
+ .frames{grid-template-columns:repeat(2,minmax(0,1fr))}.frames i{display:none}.frames div:last-child{grid-column:1/-1;padding:4px}
+ .gates{grid-template-columns:1fr 1fr;gap:16px}
+ .board{gap:8px}.board a{padding:12px}.board b{font-size:32px}.board span{font-size:15px;margin-top:4px}
+ nav a:first-child{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#experience">Skip to the work</a>
+<nav aria-label="Main"><div class="wrap">
+<a href="#top">Tejaskumar</a><a href="#experience">Experience</a><a class="opt" href="#capstone">120B LLM</a><a class="opt" href="#dataset">Dataset</a><a href="#agents">Agents</a><a class="opt" href="#competitions">Competitions</a><a class="opt" href="#research">Research</a><a class="opt" href="#hardware">Hardware</a><a href="#contact">Contact</a>
+</div></nav>
+
+
+<header class="hero" id="top"><div class="wrap">
+<div class="who">
+<h1>Tejaskumar Reddy&nbsp;J</h1>
+<div>
+<p>I build AI agents whose limits live in code, and I work on the training data behind large language models. Final-year electronics student at PES University, Bengaluru, open to research and engineering roles from 2027.</p>
+<div class="row"><a class="btn" href="mailto:tejaskumar.jaikrishnan@gmail.com">Email me</a><a href="https://github.com/TEJASKUMAR-REDDY-J">GitHub</a><a href="https://www.linkedin.com/in/tejaskumar-reddy-j-635624290/">LinkedIn</a><a href="https://huggingface.co/Tejaskumar">Hugging Face</a></div>
+</div>
+</div>
+<ul class="board" aria-label="Achievements">
+<li><a href="#competitions"><b>157th</b><span>of 30,000+ teams in the Amazon ML Challenge 2026</span></a></li>
+<li><a href="#gramsetu"><b>Top 15</b><span>of 5,000+ teams at SAP Hackfest 2025, with a credit system for rural borrowers</span></a></li>
+<li><a href="#experience"><b>Top 10</b><span>of 200+ teams at Cisco ThingQbator, with an accessibility app</span></a></li>
+<li><a href="#paper"><b>IEEE paper</b><span>on detecting bladder cancer from scent molecules, 91.7% accurate</span></a></li>
+<li><a href="#nokia"><b>Nokia</b><span>research internship: found network faults using 0.2% of the raw data</span></a></li>
+<li><a href="#capstone"><b>120B</b><span>parameter model, a course project. 38 of my pull requests are merged</span></a></li>
+<li><a href="#dataset"><b>3,452</b><span>downloads of my open dataset on Hugging Face, 3.9 billion tokens</span></a></li>
+<li><a href="#experience"><b>Secretary</b><span>of the IEEE Computer Society chapter at PES. Ran two national-level hackathons</span></a></li>
+</ul>
+</div></header>
+
+<main>
+<section class="band raised" id="experience"><div class="wrap">
+<h2 class="top">Experience</h2>
+<div class="job"><div><h3>Nokia</h3><span>Research intern, remote, June to September 2026</span></div><div><p>Designed and built the full path from raw signalling captures to an answer an engineer can act on: parsing five protocols, filtering, rule-based anomaly detection, live dashboards and the agent on top. It follows the A2A protocol so other agents can use it.</p></div></div>
+<div class="job"><div><h3>Datalyzer</h3><span>AI intern, June to July 2026</span></div><div><p>Built a service that audits compliance evidence across messy business documents, working on live code in a small engineering team. Brought response time down to about 3 seconds and checked generated results against their sources.</p></div></div>
+<div class="job"><div><h3>CHEAL, PES University</h3><span>Research intern, June to July 2025</span></div><div><p>Owned the machine learning for a bladder cancer study of 305 patient samples: cleaning, balancing, feature selection, model comparison, cross-validation and the write-up, through to <a href="https://ieeexplore.ieee.org/document/11368008/">an IEEE paper</a>.</p></div></div>
+<div class="job"><div><h3>Cisco ThingQbator</h3><span>App developer intern, October 2023 to January 2024</span></div><div><p>Built and shipped a Flutter accessibility app for neurodivergent users, from loosely written requirements to a working cross-platform build. Top 10 of more than 200 teams.</p></div></div>
+<div class="job"><div><h3>Teaching</h3><span>PES University, from December 2026</span></div><div><p>Teaching assistant for Responsible AI, a third-year computer science elective. I'm preparing a lab on specification gaming, where a model meets the letter of its goal and misses the point, and the material on interpretability and transparency.</p></div></div>
+<div class="job"><div><h3>Leadership</h3><span>PES University, 2024 to 2025</span></div><div><p>Secretary of the IEEE Computer Society chapter and treasurer of IEEE Robotics and Automation, January to October 2025. I ran two national-level hackathons and several workshops, and handled budgets and vendors. Before that I pitched the club to sponsors and ran event logistics.</p></div></div>
+</div></section>
+
+<section class="band" id="capstone"><div class="wrap">
+<div class="two">
+<h2>Training a 120B model, in public</h2>
+<div>
+<p>This is a course project. It's the capstone of ERA V5, a training course at The School of AI, where twelve student teams work together to train one mixture-of-experts language model from scratch. The size range is 30B to 120B parameters, and 120B is what we're aiming for.</p>
+<p>I'm on Team 1, which turns raw documents into training shards. I also spent a week each with the monitoring and evaluation teams.</p>
+<div class="row"><a class="btn" href="https://training.theschoolofai.in/">Watch the live dashboard</a><a href="https://github.com/theschoolofai/era-v5-lab/pulls?q=is%3Apr+author%3ATEJASKUMAR-REDDY-J">See my pull requests</a></div>
+</div>
+</div>
+
+<figure class="plan">
+<div class="two"><div class="big">10 trillion tokens</div>
+<p>That's the class's data plan. Of those, 7.74 trillion are unique tokens assigned across 89 source packs. Each cell below is 10 billion of them.</p></div>
+<canvas id="plan" role="img" aria-label="Planned unique tokens by type: code 3.99 trillion, English 2.56 trillion, maths 526 billion, science 470 billion, Indian languages 185 billion, code-adjacent text 11 billion"></canvas>
+<figcaption id="key"></figcaption>
+</figure>
+
+<div class="stage">
+<div><b>Rehearsal: done</b><p>1,221 steps on a small test-scale model. Mean loss fell from 8.21 over the first 50 steps to 5.41 over the last 50, and held-out English from 3.19 to 1.77 bits per byte.</p></div>
+<div><b>Data: being tested</b><p>A test on 24 December 2026 finished 48 of 52 parts before it was stopped: 1,850,472,750 tokens kept from 1,853,261 documents.</p></div>
+<div><b>Main run: next</b><p>The 120B run had not started as of 24 December 2026. The dashboard has the current state.</p></div>
+</div>
+
+<h3 class="gap">How the pipeline works</h3>
+</div>
+<canvas id="line" role="img" aria-label="Animation: documents flow through cleaning and tokenizing, then pack into a shard. Bad documents fall out at the cleaner."></canvas>
+<div class="wrap">
+<div class="gates">
+<div><b>21,453</b><span>documents in</span></div>
+<div><b class="no">645</b><span>dropped by the cleaner</span></div>
+<div><b>35.25M</b><span>tokens out</span></div>
+<div><b class="yes">1 shard</b><span>141 MB, verified</span></div>
+</div>
+<p class="src">Counts from one real batch on the course's public dashboard, 15 December 2026. The picture is a sketch and drops more than real life.</p>
+<ol class="steps">
+<li><b>Pin the source</b><p>Every file in the queue is fixed by revision, size and SHA-256. One frozen manifest names the code, cleaner, dictionary and encoder for the whole run.</p></li>
+<li><b>Download and check</b><p>A worker fetches a part and confirms its size and hash. The next part downloads while this one is processed.</p></li>
+<li><b>Clean</b><p>Rules repair broken encoding, drop boilerplate and mask personal details and secrets. Each rule is tested for harm on documents that readers marked clean.</p></li>
+<li><b>Tokenize</b><p>A Rust encoder uses a dictionary of 1,287,967 entries: a 131,072-token base vocabulary, a million longer units, and extra rows for Indian scripts.</p></li>
+<li><b>Shard</b><p>Whole documents are packed as 32-bit ids, with an end marker after each and a manifest describing the file.</p></li>
+<li><b>Prove it, then delete</b><p>The upload is read back from S3 and its hash compared. Only then does the raw data go. A restart skips the parts already proven.</p></li>
+</ol>
+
+<div class="two gap">
+<div class="stick">
+<h3>What I did</h3>
+<p>38 merged pull requests as of 24 December 2026: 24 in the main repository and 14 in my team's. Most of it is the unglamorous part, making sure a shard is exactly what it claims to be.</p>
+<dl class="nums">
+<div><dt>1,412</dt><dd>sick code files repaired rather than thrown away, with 0.00% harm to clean files</dd></div>
+<div><dt>820 of 820</dt><dd>random documents decoded back exactly, across 41 shards</dd></div>
+<div><dt>449,269</dt><dd>documents proving a faster cleaner changed nothing</dd></div>
+<div><dt>167</dt><dd>cleaning decisions on candidate data packs reviewed: 127 to go ahead, 29 needing changes, 11 blocked</dd></div>
+<div><dt>313</dt><dd>labelled documents replayed through the cleaner rule by rule, to trace the team's 30 audit findings to their causes</dd></div>
+</dl>
+</div>
+<ul class="work">
+<li><b>Diagnosed bad data and wrote medicines for it, instead of throwing it away</b><p>The course treats raw data like a patient. I read 500 Go files in full and labelled every "disease", from leftover scraper tags and licence headers to placeholder names, generated files and leaked secrets. Then I wrote a "medicine" for each: a small rule that repairs a document, or drops it only when it can't be saved. Every medicine had to pass a harm test, changing no more than 1% of documents that readers had marked clean (<a href="https://github.com/theschoolofai/era-v5-lab/pull/73">#73</a>).</p></li>
+<li><b>Turned 59 candidate rules into one sheet for five languages</b><p>I compared every medicine the class had proposed for code and kept the 25 that cured the most. The sheet treats 1,566 of the 1,636 sick files in the Go, Rust, JavaScript, Java and C++ packs, repairing 1,412 and dropping only 161. It changed none of the 450 clean reference files, a harm rate of 0.00% in every language. I then made it the first generated cleaner, with one function per disease, unit tests and a guide for adding medicines.</p></li>
+<li><b>Designed the shard format</b><p>File layout, manifest and writer (<a href="https://github.com/theschoolofai/era-v5-lab/pull/358">#358</a>), then pinned it to the frozen tokenizer. Shards roll over at a set size, and publishing survives being killed and restarted. I later checked the writer and verifier against a vocabulary of 1,131,084 ids (<a href="https://github.com/theschoolofai/era-v5-lab/pull/1505">#1505</a>).</p></li>
+<li><b>Made it safe to delete raw data</b><p>Checks on every part, plus reading each upload back from S3 before its source is removed (<a href="https://github.com/theschoolofai/era-v5-lab/pull/1337">#1337</a>). A run that mixes two dictionaries or encoders now refuses to continue (<a href="https://github.com/theschoolofai/era-v5-lab/pull/2006">#2006</a>).</p></li>
+<li><b>Sped up the cleaner without changing its output</b><p>One slow rule for English web text now runs 7.2–8.6× faster, and one for Hindi 2.7–6.1×, depending on the machine. The whole cleaning stage got 1.18× to 1.43× faster on the three packs measured on my laptop (<a href="https://github.com/theschoolofai/era-v5-lab/pull/1849">#1849</a>).</p></li>
+<li><b>Audited the cleaner by reading</b><p>I later read 35 English web documents in full, before and after cleaning. That reading turned up five cleaner bugs.</p></li>
+<li><b>Tested how the cleaner hides private data</b><p>For candidate packs, I tightened the rules that mask passwords and contact details in code and shell commands, while leaving placeholders such as <code>${db.password}</code> alone (<a href="https://github.com/patilvijay23/era-v5-lab/pull/101">team #101</a>).</p></li>
+<li><b>Worked out whether we had enough data</b><p>For an earlier 20-trillion-token plan, I compared supply with demand for each type of text (<a href="https://github.com/theschoolofai/era-v5-lab/pull/959">#959</a>). English and science were covered. Code and maths fell short, and Indian languages had 144 billion unique tokens against the 400 billion needed, a gap of 256 billion even with each token read four times.</p></li>
+<li><b>Looked for leaked test questions</b><p>With the evaluation team, I checked six shards for benchmark text and planted markers, and found none (<a href="https://github.com/theschoolofai/era-v5-lab/pull/627">#627</a>).</p></li>
+<li><b>Counted dead experts</b><p>With the monitoring team, I added a metric that shows when parts of the mixture-of-experts model stop being used (<a href="https://github.com/theschoolofai/era-v5-lab/pull/248">#248</a>).</p></li>
+</ul>
+</div>
+
+<div class="two gap">
+<div><h3>What the class has achieved</h3>
+<p>149 people have contributed 3,560 commits since late October 2026. These results belong to everyone.</p></div>
+<ul class="work">
+<li><b>A tokenizer that treats Indian languages fairly</b><p>The frozen vocabulary needs 24.81% fewer tokens per word on average than the baseline, across the Indian languages in the FLORES test set.</p></li>
+<li><b>A first corpus</b><p>3.65 billion tokens from 33 packs, cleaned and sharded.</p></li>
+<li><b>A cluster setup that survives failure</b><p>44 of 44 failure drills passed in a simulated Slurm cluster.</p></li>
+</ul>
+</div>
+
+<h3 class="gap">The labs that led here</h3>
+<p class="dim">Before the capstone, each session had its own build. These are mine.</p>
+<ul class="labs">
+<li><b>50×</b><div><strong>Less activation memory</strong><p>A reversible 20M-parameter model at 16 layers: 226.89 MiB down to 4.51, in exchange for some extra compute.</p></div></li>
+<li><b>38×</b><div><strong>Less memory per GPU</strong><p>ZeRO rebuilt on 32 virtual GPUs: 77.29 MiB down to 2.02 at rest, with the same loss to six decimals.</p></div></li>
+<li><b>96.72%</b><div><strong>Of 10M Telugu tokens kept</strong><p>An eight-stage cleaning pipeline with hand-written near-duplicate detection.</p></div></li>
+<li><b>4 scripts</b><div><strong>One small tokenizer</strong><p>10,000 tokens shared fairly by English, Hindi, Telugu and Marathi, at 1.24 to 1.39 tokens per word.</p></div></li>
+<li><b>0</b><div><strong>Change on conversion</strong><p>A dense model turned into a mixture of experts whose outputs matched the original exactly before training went on.</p></div></li>
+<li><b>12 of 12</b><div><strong>Replayable training data</strong><p>A data system that can crash, resume, replay and fork, and always serves the same batch. All 12 requirements met.</p></div></li>
+<li><b>Bit for bit</b><div><strong>Adam by hand</strong><p>An optimizer written from the equations that ends on the same weights as PyTorch's.</p></div></li>
+<li><b>50</b><div><strong>Attention mechanisms</strong><p>Explained on one timeline. <a href="https://attention-timeline.vercel.app">Open the timeline</a></p></div></li>
+</ul>
+</div></section>
+
+<section class="band raised" id="dataset"><div class="wrap">
+<div class="two">
+<h2>3.9 billion tokens of invented physics</h2>
+<div class="dl"><b>3,452</b><span>downloads so far, as of 30 December 2026</span></div>
+<div>
+<p>Emergent NCA Sequences 5M is an open dataset I made with Tharun N Nanju to ask one question: does a sequence model learn the rule behind what it sees, or just memorise the pictures?</p>
+<p>Each sequence is a small grid world run by a neural cellular automaton, a tiny network with frozen random weights that updates every cell from its neighbours. Nothing in it comes from the internet, so there's nothing for a model to have seen before.</p>
+<p>It also suits model-based reinforcement learning. An agent that plans ahead needs a model of how its world changes, and these sequences train exactly that part. The scores for activity, complexity and entropy can be shaped into rewards.</p>
+<div class="row"><a class="btn" href="https://huggingface.co/datasets/Tejaskumar/Emergent-NCA-Sequences-5M">Open it on Hugging Face</a><span class="dim">MIT licence</span></div>
+</div>
+</div>
+<figure>
+<div class="frames"><div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAoBAMAAAB3OwUkAAAAGFBMVEXW/+6P8MhPw6EvnIYkeGocWk4UOjIMGxjcEWa2AAACfElEQVR42h2SS5vaOBBFL1KptHWY+Xq2mq+JZ6v00GarADFbpxucbQF+bDU8zN+fItZOKllV51yILBYWKfXNUZAyAnIOHTrUbOzLFTXIhRRDObXWAUN0NOKR/8uV5Ay0oEUN3WdmfErcrtDTKuKRZgLE2Y3O3eYrqqY8gZbe9ncgFM3qJkM90isK0Bic+ZEfqNjncez40eMmc0wYCMJwdTLuefadPJFjvFvugf2Ar4zCd3kaYlPoX6efAyMyt2yWQCFoyxIinHGAlcTIKBi/vx0Zn/iErffGTPtig4/OTh2Rre1VwHhoUc7S6MUWhmHLZUKMM6VjfUQvm6uLWgeZcPkOZ2F0fcQWfybQcBrm8DnkFztMxGM5VNmDDzHeEe5398p/0wUVqEM864yskKd/h4dyEQssM+ZnMxQ0qA0k5r7uwukchOLap3DxKKfMeuovNpPleGYY+6yVQHb2CBmCagE+c3olwDsMVeqMHSRO7zY57JwKxk2bwrs2esIOLkBurM7ygXAb0O8BhW0Fm5+yfkL75ArpkGqxbzXMcDcZS9hWWUNaP49PV8HNUEQPsqB6lmKU3KVZRh+vGhZ8pLGpNUWVxzaVJv/y3ef4+ayWsE+SdabzMThWyMq2lvS4RtgJBHY78yNe4E9KfW2Z0y7+s8F9pdHDOtmn2ODZh+1DPeOkfYRXQxHottjZhgRnvvU5p8ZpivCFO6Qxc09v+Euwh7JoGLr7pnMwF7MFjtPxCHPNBKdR3AohxSp2KpnUZtNii70Pf+RF3uMFsoAvqV57bah5twEvq8lb8XPgixIS2DSm0zrQ7Bt8ay+DwjdB9ehjKx2ZGIfOJPik8Yr/Aza3lhfcLDLBAAAAAElFTkSuQmCC" width="44" height="40" alt="Frame 0 of the sequence"><span>Step 0</span></div><div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAoBAMAAAB3OwUkAAAAGFBMVEXW/+6P8MhPw6EvnIYkeGocWk4UOjIMGxjcEWa2AAAB0klEQVR42i1Ty3XcMAzkyekgLkEdxAXEj2ggT7wnJObsXRJoPzNYvz1IAsH5Adt8xjwn7s/+Z3Vfq/fbZ2+I3PEAwgMJPwkgV/PkQbCYejk7kfxsfKjmDvzNPAGP2KeNC3HyjsQ48SAG+89pSOel1P0YO0gScawZYsRAQa5MAfOsGetZvKxksoHcS93EJu8hGLWBOmM046U02+TkcZpuebJbvW9UmdKMJ/0kBZ7Np6R4CovA9NuMfn2KBzm2ngzjq8EYQqeQCbMSyLKwyTVRCSHnS7nRZXxLFkx9iFJc2BFlSMxDF9oI+mFJIFTohgFQYKVx6DDlEmWV2F75K0hk7wXNqEZBim0Jmq/7KBPlXXxPlCBOx3+z/HTq3w9dpyRXspx8nVe6RVDQsw1RFam+kwKFxbwFXRbrp1nGEeUX8MHb1cd+l0uDw5w9eX1ULi6RzDvzvZS9TIF7UN1pLjy8TqzHda1Wm/BT9egvOwzGG1O4OY/YweEuZSWCpnSZqDR+e3+GNrYgQ0sTWLUkXNzGGFCOEEu7yK47uGyHSn+9pnPVwsBSLmuCPzSdq4sAPbTImDUgrVltD82ZZglJxbwRW0vtjLFhUrTzr+Pm2//tmI7P/h9DinOnmtyqiwAAAABJRU5ErkJggg==" width="44" height="40" alt="Frame 16 of the sequence"><span>Step 16</span></div><div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAoBAMAAAB3OwUkAAAAGFBMVEXW/+6P8MhPw6EvnIYkeGocWk4UOjIMGxjcEWa2AAACE0lEQVR42iVTS27bQAydRYHeIL5AG18g1RygsGYbVLG4bWoNubU9It/1+6goRmDTJN+PLthW3U6YL9uHXtduHWvfrsUgCIgAFUD4jnxKh405Qu/8IiIGpuZzFGHn4hxQlneMa8Ty+eASD3PsX726tIBZKz0mQGzgLhMGSxxk+WxoMEWPhDJUjTAr1k3JxoLlsIDf2O5FYn5ifhPYFKuFQYWvwrawFXughnBtUBCsbBLni5hzfqBeu4O8rDQCvQS+c2HrHWMgVmXZkjAdMJLjG+M6G0Wbc9mNb1mvnCGj11Y8DQp9plPqO1FTFMVz2Qo5/MsPoHkopBZ/I1aQwyr2Ss1yZjkVssu9+qAS2B+CFOXoFb175axcKeU95RAezVttSjBRN3pMqyT8cM6Vc19/PuWSDoZDEfQD9P41u8rjHe2gvlw47Kj8170cQW/EtUM/h3YsUn4aVZFfQjNl1PYxCQrDo6tsVPsy6zPTK+dm0TRhyegtr+K24FSy5dsK3CvSJmJnJf0+njy5LLocx2bh/164OJuYMTDDLmnsnKx+CwPg4/U4lzKWx014bnN0Lr+1jdX1IHjjznEAuq3xWCLTCVqsNUnrZs+0hjdcCI6XzEpSluuGdKHQZmVkqFyQI8P0xCx5mimBSZ6SQ15ayjEVk5S0EdUz2F95EBRlLaUO1fixUVXkr4H6+IsKnbzpPrTrHqqX/7K2aRWWP2CtAAAAAElFTkSuQmCC" width="44" height="40" alt="Frame 32 of the sequence"><span>Step 32</span></div><div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAoBAMAAAB3OwUkAAAAGFBMVEXW/+6P8MhPw6EvnIYkeGocWk4UOjIMGxjcEWa2AAACI0lEQVR42h1Sy47bMAwUUBT7B90PKLa5F2h0Lbrr6LwPm9fFOtJck0ji/H6HEWDYpkjOg0z0rV0IX/yjbi8L0Pz8tSbwHT6pY727vzqNnKmw1EPjp+KYG52/87UxDYI/6c7mVNBPukZLqtBFVPo+n8GisoJkVVkWqcplBWwjsyCLkt3WFrCDHXMV5PjTmrk6iY3fyOuu90ys+vEnIR/fNnfw0zCZzkd9b1Z8qPexELkakb7oRaSu5oFqQR+CfNBXAw8iVJazgpwGpDp166FQSe7venSVvhdW9mfmXq2IoE5rSDeRi/Rwa+H73QAy4eYv0uhHt+Eo3EGMnNSoNfeN2wyIwyxBJWX+6SxFHubZ1UKCGEx2nsuzfMvdLFNV/oYivyUKxeirPIFDb0FyznAwGmfn6CZKmo5gfEp5SD9khzHL9PT6t4v2bOzNa2AC86Ere40psKr9I5ccXnUk3KciDTPjrnwZH8ZUecARohOWWR2+C8YSdH7JzRFuQMBTU3tI6oHM3YXWY8TCVCCNSu+zxsrdd2I9XENO9tY6gopwldlR/ITU5vlyR4uy2LjQLvE7DdFvqsuKb44hKvK7SKxWaR4HZdV0u2ffmqNuGzTvM7/cTHO5piAg2loH9bHp5/wDXFIFj1r3RSqVzw0Vj1KpGcw5Q9+jrw2KBs0EC4+fNPth80MVUuri3Rva6Z9YTenyDZfxiVNquJw0G5eLbZR99yHZy3/kv2a+i/r22gAAAABJRU5ErkJggg==" width="44" height="40" alt="Frame 48 of the sequence"><span>Step 48</span></div><i aria-hidden="true">?</i><div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAoBAMAAAB3OwUkAAAAGFBMVEXW/+6P8MhPw6EvnIYkeGocWk4UOjIMGxjcEWa2AAACJUlEQVR42iVTS1LlMAz0argBHICqyZ6C+AIkXs+b96wtVGJrC8+W+vrTYjapimK1+5ekXdxv/bCnrW2XszZ1v/SkGIYJuEO0v+3X6cBr6gA6pLgr7jv66VjrmqDQR4GLOfxBP5YuaEio/NCgBbfOtSba9F6SLtLhGwrByuropfnkaegAV6or7yoqN4Mv6YB2bH66eLBRovWiJGgQ40nng2yIJgNJ2zgEWm/rleh+gWsFCHKS3sQGtO5CMup9JEd7nzkPb+jkhz5oRk/yeDiVuk7MT26459E97ZhXbKqK81tbkzswdiUI6fYbQim3LCuBkMQW/WEcPHz2qkE+YWmEoFbhGBmHTr4lVQvtMet3tTHV/E6VdES5Hs7mkwi84CsnSEa41Hib8dmmCrG3jqfejIfCwGBj0Of0sVvh64r5CqyFAn6YKMVChMSn67IoStWTcoRhTh2j7VxHoLQcflc7iavbweFbuChP36n88DB/CT0aObA0SLy3Us3qxfe/HkF33pVctTJ7wWCMjOlK9iisj5tX2oyQqFhZI9ypsha2gdpNTZhGtrXmJKtYDtNfGNIaUmlQSdsE0Z65ID6yL/+psFXhL+3ujwit75ZlzuSROWh6Jn+LauLTkE5yizFtxyHWfTGdn0wHucbsS432aY4z9KT92Z39pLqByAHSFfE3dGPVKUvYCeZ3XjjeZ42KBHOawZ9H7cEj+W7le/9gi3+5/r6avaK1f8kaYz1lkN+LAAAAAElFTkSuQmCC" width="44" height="40" alt="Frame 112 of the sequence"><span>Step 112</span></div></div>
+<figcaption>Real frames from one sequence, a 44 by 40 grid. Given the first four, predict the fifth, 64 steps later. About 83% of cells change in that gap, so copying the last frame doesn't work.</figcaption>
+</figure>
+<dl class="nums wide">
+<div><dt>10,023</dt><dd>sequences, each 500 frames long</dd></div>
+<div><dt>5.01M</dt><dd>frames in total</dd></div>
+<div><dt>32</dt><dd>tokens in one vocabulary shared by every sequence, so a token means the same thing everywhere</dd></div>
+<div><dt>8 to 48</dt><dd>cells per side, to test whether a model copes with sizes it hasn't seen</dd></div>
+</dl>
+<div class="two gap">
+<p>Every cell holds 16 hidden numbers. I grouped those states into 32 clusters and gave each cell the label of its nearest one, which turns continuous motion into text a transformer can read.</p>
+<p>Sequences that were too static or too noisy were filtered out by how well they compress. Only 7 of the 10,023 are fully static. Each comes with labels for activity, complexity and entropy, and the generator is included so anyone can make more.</p>
+</div>
+</div></section>
+
+<section class="band" id="agents"><div class="wrap">
+<div class="two"><h2>Agents that can't talk their way past the rules</h2>
+<p>A language model is good at judgement and bad at limits. So in my agents the model proposes, and ordinary code decides what is allowed.</p></div>
+
+<article id="nokia" class="demo two">
+<div>
+<h3>Nokia: finding the 0.2% that matters</h3>
+<p>As a research intern I built a real-time pipeline that reads the signalling traffic between phones, base stations and the core of a mobile network. It keeps 0.2% of the raw data and still shows an engineer what went wrong. The captures ran to about 10 GB and millions of packets, across five telecom protocols.</p>
+<p>Fixed rules over a resizable sliding window flag the anomalies. A language model only explains them in plain words, so a made-up alarm can't come from the model. I also built the checks that trace every reported figure back to a real computation.</p>
+</div>
+<div>
+<p>It surfaced paging inefficiencies and high-risk procedure codes that hadn't been noticed before. I packaged the analysis as 15 tools that other agents can call over the A2A protocol, with live dashboards in Grafana and Prometheus.</p>
+<p>When I last measured it, the full suite of 457 tests passed and live analysis kept up with 8,000 packets a second on a two-core laptop. A filter in front of the agent blocked all 33 hostile prompts in my test set and let all 36 genuine questions through.</p>
+<p><b>What it led to.</b> I've since been building an independent tracker for ordinary network traffic. It captures packets live and offers scanning, DNS, web, TCP, encryption and behaviour checks as tools. An agent picks the ones a question needs, using a model that runs on the same machine.</p>
+</div>
+</article>
+
+<article id="gramsetu" class="demo two">
+<div>
+<h3>GramSetu: credit without a credit history</h3>
+<p>Twelve agents that help rural borrowers in India who have no formal credit record. They handle onboarding, reading documents, scoring, loan advice and a voice assistant in English, Hindi and Kannada.</p>
+<p>To see which factors matter, I trained a TabNet model on a dataset we generated to cover different kinds of borrower. In the app, agents do the talking, but the score comes from five fixed weights. A borrower can be told exactly why they got the number they did, and what would raise it. It reached the top 15 of more than 5,000 teams at SAP Hackfest 2025.</p>
+<p><a href="https://github.com/TEJASKUMAR-REDDY-J/GramSetuAI">GramSetu on GitHub</a></p>
+</div>
+<ul class="bars" aria-label="Weights in the GramSetu credit score">
+<li style="--w:30">Repayment history <b>30%</b></li>
+<li style="--w:25">Income stability <b>25%</b></li>
+<li style="--w:20">Assets owned <b>20%</b></li>
+<li style="--w:15">Community ties <b>15%</b></li>
+<li style="--w:10">Savings habits <b>10%</b></li>
+</ul>
+</article>
+
+<article class="demo">
+<div class="two">
+<div>
+<h3>Grove: does the AI beat its own rules?</h3>
+<p>An Android app where five animal agents invest pretend money in Indian shares, each with its own temperament and ₹25 lakh. Four of them use a language model. Each of those four has a twin that follows the same rules without one, so the gap between them shows whether the AI adds anything.</p>
+<p>On rebalancing days, an agent gets a shortlist of up to 30 shares and nine tools for prices, company accounts, news and its own track record. It argues for and against, then names its picks. Every claim has to cite the tool answer it came from, or it is marked unverified.</p>
+</div>
+<div>
+<p>The model never handles money. Code sizes each order and runs it through a gate before it can fill at the next day's opening price. It checks things like:</p>
+<ul class="lim">
+<li><b>5%</b> of the portfolio in one share</li>
+<li><b>20%</b> in one sector</li>
+<li><b>1%</b> of the portfolio in one order</li>
+<li><b>₹5 lakh</b> of ordinary buying a month</li>
+<li><b>25%</b> fall from the peak, and new buys wait for me</li>
+</ul>
+<p class="dim">Around the race there's a news tab, a tracker for my own portfolio, and an assistant that answers questions about any share or agent. About 9,800 lines of Dart, all running on the phone.</p>
+</div>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="The five Grove agents"><table>
+<thead><tr><th>Agent</th><th>What it looks for</th><th>Rebalances</th></tr></thead>
+<tbody>
+<tr><th>Tortoise</th><td>Nothing. It buys a NIFTY 50 fund and holds, as the bar to beat</td><td>Never</td></tr>
+<tr><th>Owl</th><td>Quality: return on equity of 15% or more, low debt, growing profit</td><td>Monthly</td></tr>
+<tr><th>Fox</th><td>Value: cheap on earnings, book value and dividends, after tests for value traps</td><td>Monthly</td></tr>
+<tr><th>Cheetah</th><td>Momentum: strong 12-month trends above the 200-day average</td><td>Weekly</td></tr>
+<tr><th>Falcon</th><td>Owl's businesses, bought only when Cheetah's trend agrees</td><td>Twice a month</td></tr>
+</tbody></table></div>
+</article>
+
+<article class="demo" id="riverstead">
+<div class="two">
+<div>
+<h3>Riverstead: a test village for AI societies</h3>
+<p>An environment for running social experiments on language-model agents. Fifty villagers each have a family, a temperament, memories that fade and a private diary. They farm, trade, argue and vote under a charter of ten rules. I change one thing and watch what spreads.</p>
+<p>The same principle holds here. The model only chooses what a villager tries to do. Code decides what happens, so nobody can talk a field into growing.</p>
+<p>It's built the way a game is, with a tile map, path-finding, seasons, day and night, building interiors and sound. Early versions used free 3D game assets. The current world is pixel art drawn in code.</p>
+</div>
+<div>
+<p><b>The hard part: keeping it alive.</b> A society of agents only tells you something if it doesn't starve by its second winter. Food grows by season, fish and game breed back at their own rates, wood runs low, roofs leak in storms, and people age, marry, have children and die.</p>
+<p>Early runs collapsed in the second winter. I traced the deaths one by one, found the causes, such as a repair action that silently failed and a hunger trap that kept weak villagers from eating, and fixed them. After those fixes, two three-year test runs, each 360 days long, ended with 49 and 45 of the 50 villagers alive.</p>
+<ul class="lim">
+<li><b>120</b> days to a year, with four seasons</li>
+<li><b>21</b> skills that gate who can do which work</li>
+<li><b>8,264</b> events in one 30-day run, all replayable</li>
+</ul>
+<p>A rule-based brain stands in for the model, to test that the economy holds up over seasons and random seeds before spending GPU time. Full runs use Qwen3.8 27B on two Kaggle GPUs.</p>
+</div>
+</div>
+<figure class="shot"><img src="img/riverstead.jpg" width="1440" height="810" loading="lazy" alt="Pixel-art village green seen from above, with villagers and their animals around a fire and a large cooking pot"><figcaption>The village green in the replay viewer. Click anyone to follow them and read their diary.</figcaption></figure>
+</article>
+
+<article class="demo two">
+<div>
+<h3>TabHoarder: a newspaper desk for any page</h3>
+<p>A Chrome extension that lives in the side panel. Pick a selection, a paragraph, a dragged area, the whole page or every open tab, then choose what to do with it.</p>
+<p>Eleven tools use Gemini: summarise, explain, translate, pull out a table, compare tabs, draft a reply and more. The rest, like redacting details, cleaning links or grabbing a colour palette, run in the browser and send nothing anywhere.</p>
+<p>The model isn't trusted here either. Every reply is checked against a schema and the tool's own rules, for example that every table row has every column. If it fails, the exact errors go back to the model for one retry. If a model is overloaded, up to three backups take over.</p>
+<p>What you read gets filed in the Morgue, a searchable archive. Ask for "that latency chart from Tuesday" and it finds it, then takes you back to the exact paragraph.</p>
+<p><a href="https://github.com/TEJASKUMAR-REDDY-J/Tabhoarder">TabHoarder on GitHub</a></p>
+</div>
+<figure class="shots">
+<img src="img/tabhoarder-desk.png" width="425" height="1000" loading="lazy" alt="The TabHoarder side panel, styled like a newspaper, with a grid of tools such as Summarise, Explain Simply and Extract to Table">
+<img src="img/tabhoarder-summary.png" width="440" height="1035" loading="lazy" alt="A TabHoarder summary headed Row locks make writers wait their turn, with three bullet points and buttons to copy or file it">
+<figcaption>The desk, and a summary of a test page.</figcaption>
+</figure>
+</article>
+
+<h3 class="gap">More agents</h3>
+<ul class="more">
+<li><b>Datalyzer</b><p>Compliance checking over PDFs, spreadsheets, Word and Markdown files, built during my internship. It splits each format in its own way, links facts across documents in a knowledge graph, and has a step where the model checks what it retrieved. I cut response time from 45–70 seconds to about 3, on my own machine.</p></li>
+<li><b>Voice agent for PDFs</b><p>Ask a document questions out loud and hear the answer. Speech recognition, retrieval and speech synthesis run as one loop, and replies are drawn from the passages it finds. <a href="https://github.com/TEJASKUMAR-REDDY-J/Voice-Agent">GitHub</a></p></li>
+</ul>
+</div></section>
+
+<section class="band raised" id="competitions"><div class="wrap">
+<div class="two"><h2>Competitions</h2><div><div class="big">157th of 30,000+</div><p>Amazon ML Challenge 2026, in a team of four. 89,392 people registered.</p></div></div>
+<canvas id="teams" role="img" aria-label="A field of 30,000 cells, one per team, with the 157th lit"></canvas>
+<div class="two gap">
+<div>
+<h3>What we had to solve</h3>
+<p>Three lists of businesses, full of typos, missing addresses, copied errors and names written in other scripts. For each record, find the one business it belongs to, or say it belongs to none. The training data held 7.64 million true pairs.</p>
+<p>The hard part was France. It made up about 15% of the test and never appeared in training. So we rehearsed: train on the US, treat India as unseen, and only keep what helped. That took the unseen-country score from 0.894 to 0.979.</p>
+</div>
+<ul class="work">
+<li><b>Find candidates</b><p>An encoder trained on the noise itself keeps 99.36% of true pairs with about 3.4 candidates per record.</p></li>
+<li><b>Rank them, then rank them together</b><p>One gradient-boosted model scores each pair on 71 features. A second looks at every record claiming the same business and how well they agree.</p></li>
+<li><b>Decide by expected score</b><p>Each business keeps the set of records that maximises its expected F0.5, including none at all.</p></li>
+<li><b>Final score: 0.989</b><p>Up from 0.966 with our first pipeline.</p></li>
+</ul>
+</div>
+<ul class="more">
+<li><b>SAP Hackfest 2025: top 15 of 5,000+</b><p>With GramSetu, the twelve-agent credit system described above.</p></li>
+<li><b>Cisco ThingQbator: top 10 of 200+</b><p>With a cross-platform accessibility app for neurodivergent users, built from October 2023 to January 2024.</p></li>
+</ul>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+<div class="two"><h2>Knowing when to trust a learned model</h2>
+<p>Neural networks can stand in for slow simulations, right up until they quietly stop being right. Most of my research asks when that happens and how to see it coming.</p></div>
+
+<article class="demo two">
+<div>
+<h3>Which model will work, before you train it?</h3>
+<p>I ran eight families of method on 47 datasets from 13 fields, from chaotic systems to sensor and medical data. The choice of architecture turned out to matter far less than the data: picking the best method over the second best gained a median of 0.038 R², while the best possible score differed by 1.232 between datasets.</p>
+<p>That ceiling can be estimated with no training at all. I turned the idea into a selector that picks a model family from seven properties of the data. It beat every fixed choice, even on whole fields it had never seen.</p>
+<p><a href="https://github.com/TEJASKUMAR-REDDY-J/neural-surrogates-dynsys">Results and paper draft on GitHub</a></p>
+</div>
+<dl class="nums">
+<div><dt>47 × 8</dt><dd>datasets and method families, each run on three seeds</dd></div>
+<div><dt>−0.87</dt><dd>rank correlation between the estimated noise floor and the best score any method reached</dd></div>
+<div><dt>0.038</dt><dd>average R² lost by the selector on unseen fields, against 0.063 for the best fixed choice</dd></div>
+</dl>
+</article>
+
+<article class="demo two">
+<div>
+<h3>Kolmo: a physics lab that keeps AI honest</h3>
+<p>Drop in a photo of a car, type "car", and Kolmo cuts it out with Meta's SAM 3.1 and runs air past it in a real fluid solver. Then it trains small neural models to predict the same physics and measures how many steps they last before they drift.</p>
+<p>When a model starts to slip, a hybrid mode hands control back to the solver. A research agent can plan a study, run it and write it up, and any number it can't trace to a measurement is marked unverified. I built it for a Meta AI hackathon, and all of it runs on a laptop CPU.</p>
+<p><a href="https://github.com/TEJASKUMAR-REDDY-J/Kolmo">Kolmo on GitHub</a></p>
+</div>
+<ul class="work">
+<li><b>Solvers checked against exact answers</b><p>Errors around one part in 100,000 on two flows with known solutions, written in JAX.</p></li>
+<li><b>Four kinds of neural model, compared fairly</b><p>A convolutional network, a Fourier neural operator, a JEPA-style latent world model and a hybrid cellular automaton, on the same unseen starting points.</p></li>
+<li><b>More than air</b><p>Type in an equation and it builds the solver. Heat plumes, cyclones on a spinning planet, chemical patterns and separating mixtures are one click away.</p></li>
+</ul>
+</article>
+
+<ul class="more">
+<li id="paper"><b>Cancer detection from scent molecules</b><p>Bladder cancer diagnosis from volatile compounds in 305 patient samples. I owned it from raw data to paper, cutting 49 features to 15 and reaching 91.7% accuracy. Published at the 17th IEEE CICN, NIT Goa. <a href="https://ieeexplore.ieee.org/document/11368008/">Read the paper</a></p></li>
+<li><b>Leukaemia classification</b><p>A comparison of image classifiers and activation functions, from nearest neighbours and random forests to AlexNet and ResNet. <a href="https://github.com/TEJASKUMAR-REDDY-J/comparative-analysis-of-Leukemia-classification-based-on-activation-function">GitHub</a></p></li>
+</ul>
+</div></section>
+
+<section class="band raised" id="hardware"><div class="wrap">
+<div class="two"><h2>Hardware</h2>
+<p>My degree is in electronics and communication. I like knowing what the machine is doing underneath the model.</p></div>
+<div class="two gap">
+<div>
+<h3>A neural network in 7 bytes</h3>
+<p>I trained a tiny network on my laptop to grow a diamond from a single cell, then shrank it to whole numbers and put it on an Arduino Uno-class board with 2 KB of memory. The board runs every step itself.</p>
+<p>All 576 cells matched the laptop version, using 144 bytes for the grids and 191 milliseconds for ten steps.</p>
+</div>
+<figure><img class="px" src="img/arduino.png" width="128" height="24" loading="lazy" alt="Five frames captured from the board: one lit cell grows into a diamond that fills a 24 by 24 grid">
+<figcaption>Steps 0, 1, 3, 5 and 10, as sent back by the board.</figcaption></figure>
+</div>
+<ul class="more">
+<li><b>1,213× faster on a GPU</b><p>Gaussian blur written as a CUDA kernel with one thread per pixel, against a single-threaded CPU version at 512 by 512. I timed data transfer and computation separately, so it's clear where small images stop paying off.</p></li>
+<li><b>Antennas and arrays</b><p>A pole antenna designed and simulated in CST Studio, tuned until its resonance and return loss met the target. I then extended it to a linear array, using spacing and feed phase to shape the main beam.</p></li>
+<li><b>Digital design</b><p>Verilog, state machines, datapaths, testbenches and timing analysis, with Vivado, Cadence Virtuoso and LTspice.</p></li>
+<li><b>Coursework behind it</b><p>Digital VLSI, computer organisation, high-performance computing, signal processing, 5G and 6G, wireless and antennas, cryptography.</p></li>
+</ul>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+<h2 class="top">Education and skills</h2>
+<div class="job"><div><h3>PES University</h3><span>B.Tech, Electronics and Communication, 2023 to 2027</span></div><div><p>With coursework in machine learning, speech and language processing, agentic systems and training language models. Also completed Agentic Systems 101 with PESU IO in 2024.</p></div></div>
+<dl class="kit">
+<div><dt>Languages</dt><dd>Python, C, C++, SQL, Dart, JavaScript, CUDA C, Verilog, shell</dd></div>
+<div><dt>Machine learning</dt><dd>PyTorch, JAX, TensorFlow, scikit-learn, Hugging Face, pandas, NumPy, fine-tuning, model evaluation</dd></div>
+<div><dt>Agents</dt><dd>LangGraph, CrewAI, MCP, A2A, retrieval, tool calling, Qdrant, ChromaDB, Neo4j</dd></div>
+<div><dt>Systems</dt><dd>FastAPI, Flask, Docker, Linux, Git, Grafana, Prometheus, Flutter, React</dd></div>
+<div><dt>Data</dt><dd>Large-scale cleaning, deduplication, tokenizing, sharding, binary formats, packet captures</dd></div>
+<div><dt>Hardware</dt><dd>Vivado, Cadence Virtuoso, LTspice, CST Studio, MATLAB, Arduino</dd></div>
+</dl>
+</div></section>
+
+</main>
+
+<footer id="contact"><div class="wrap">
+<h2>Looking for research and engineering roles from 2027</h2>
+<a class="mail" href="mailto:tejaskumar.jaikrishnan@gmail.com">tejaskumar.jaikrishnan@gmail.com</a>
+<div class="row"><a href="https://github.com/TEJASKUMAR-REDDY-J">GitHub</a><a href="https://huggingface.co/Tejaskumar">Hugging Face</a><a href="https://www.linkedin.com/in/tejaskumar-reddy-j-635624290/">LinkedIn</a><a href="https://tejaskumarreddyj.substack.com">Substack</a></div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const MINTS=['#1c5a4e','#24786a','#2f9c86','#4fc3a1','#8ff0c8','#d6ffee'], CORAL='#ff7256';
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+// size a canvas to its box; returns css width/height with the transform set for device pixels
+const fit=c=>{const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return{g,w,h}};
+
+/* ---------- hero: documents -> cleaner -> tokenizer -> shard ---------- */
+{
+const cv=$('#line'),r=rng(7),N=16;
+let g,w,h,u,docs=[],bits=[],fill=[],full=0,n=0,seen=false,L=0,B=0,lanes=[];
+const X=()=>({clean:L+B*.27,tok:L+B*.52,sx:Math.round(L+B*.76),sy:Math.round((h-N*u)/2)});
+const size=()=>{({g,w,h}=fit(cv));const e=$('.gates');L=e.offsetLeft;B=e.clientWidth;u=Math.max(4,Math.floor(Math.min(h/18,B*.24/N)));const k=Math.max(3,Math.floor(h/(u*5.5)));lanes=Array.from({length:k},(_,i)=>({y:Math.round((i+.5)*h/k-u*2),v:(.5+r()*.45)*Math.max(.45,w/1100),gap:0}));docs=[]};
+// one in nine is bad here so the cleaner has something to do; the real rate was 3%
+const spawn=l=>docs.push({x:-u*4,y:l.y,v:l.v,bad:++n%9===0,c:Array.from({length:12},()=>MINTS[r()*6|0]),fall:0});
+function step(){
+ const p=X();
+ for(const l of lanes)if((l.gap-=l.v)<0){spawn(l);l.gap=u*(5+r()*9)}
+ for(const d of docs){
+  if(d.fall){d.fall+=.35;d.y+=d.fall;d.x+=.4}
+  else{d.x+=d.v; if(d.bad&&d.x>p.clean-u)d.fall=.1;
+   else if(d.x>p.tok-u*1.5){d.gone=1;if(!full)for(let i=0;i<4;i++)if(fill.length+bits.length<N*N){const n=fill.length+bits.length;bits.push({x:p.tok,y:d.y+i*u,n,c:d.c[i*3],t:-i*4,y0:d.y+i*u})}}}
+ }
+ docs=docs.filter(d=>!d.gone&&d.y<h+u*5);
+ for(const b of bits)b.t+=1;
+ bits=bits.filter(b=>{if(b.t<58)return true;fill.push(b.c);return false});
+ if(!full&&fill.length>=N*N)full=1;
+ if(full&&++full>170){full=0;fill=[]}
+}
+function draw(){
+ const p=X();g.clearRect(0,0,w,h);
+ g.fillStyle='#0f2420';for(let y=u/2;y<h;y+=u*2){g.fillRect(p.clean,y,u/3,u);g.fillRect(p.tok,y,u/3,u)}
+ for(const d of docs)d.c.forEach((c,i)=>{g.fillStyle=d.bad?(i%3?'#a8412e':CORAL):c;g.fillRect(Math.round(d.x+(i%3)*u),Math.round(d.y+(i/3|0)*u),u-2,u-2)});
+ g.fillStyle='#0d1f1b';for(let i=0;i<N*N;i++)g.fillRect(p.sx+(i%N)*u,p.sy+(i/N|0)*u,u-2,u-2);
+ const wave=full/3;
+ fill.forEach((c,i)=>{const row=i/N|0;g.fillStyle=full&&Math.abs(row-wave)<1.5?'#fff':c;g.fillRect(p.sx+(i%N)*u,p.sy+row*u,u-2,u-2)});
+ for(const b of bits){if(b.t<0)continue;const k=b.t/58,e=k*k*(3-2*k),tx=p.sx+(b.n%N)*u,ty=p.sy+(b.n/N|0)*u;g.fillStyle=b.c;g.fillRect(Math.round(b.x+(tx-b.x)*e),Math.round(b.y0+(ty-b.y0)*e),u-2,u-2)}
+ if(full>55){g.strokeStyle='#8ff0c8';g.lineWidth=3;g.strokeRect(p.sx-7,p.sy-7,N*u+12,N*u+12)}
+}
+size();for(let i=0;i<1500;i++)step();draw();
+new ResizeObserver(()=>{if(cv.clientWidth!==w||cv.clientHeight!==h){size();for(let i=0;i<900;i++)step();draw()}}).observe(cv);
+if(!still){new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+ let last=0;const loop=t=>{if(seen&&t-last>15){last=t;step();draw()}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
+
+
+/* ---------- token plan: one cell per 10 billion planned unique tokens ---------- */
+{
+const P=[['Code',3992.2,'#8ff0c8'],['English',2560,'#2f9c86'],['Maths',525.7,'#ff7256'],['Science',470,'#ffd0a6'],['Indian languages',184.7,'#e8f3ee'],['Commits, notebooks, Q&A',11,'#7c8f88']];
+const T=v=>v>=1000?(v/1000).toFixed(2)+'T':Math.round(v)+'B';
+$('#key').innerHTML=P.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} <b>${T(v)}</b></span>`).join('');
+const cells=P.flatMap(([,v,c])=>Array(Math.round(v/10)).fill(c)),cv=$('#plan');
+// fills column by column so each type reads as one block
+const draw=()=>{const {g,w,h}=fit(cv);let s=Math.sqrt(w*h/cells.length);while(Math.floor(w/s)*Math.floor(h/s)<cells.length)s*=.995;const rows=Math.floor(h/s),gap=s>9?2:1;cells.forEach((c,i)=>{g.fillStyle=c;g.fillRect((i/rows|0)*s,i%rows*s,s-gap,s-gap)})};
+new ResizeObserver(draw).observe(cv);
+}
+
+/* ---------- Amazon ML Challenge: one cell per team, 157th lit ---------- */
+{
+const cv=$('#teams'),n=30000,at=156;
+const draw=()=>{const {g,w,h}=fit(cv);let s=Math.sqrt(w*h/n);while(Math.floor(w/s)*Math.floor(h/s)<n)s*=.995;const cols=Math.floor(w/s),r=rng(3),gap=s>5?1.5:.8;
+ for(let i=0;i<n;i++){g.fillStyle=['#16312b','#1b3d35','#214a41'][r()*3|0];g.fillRect(i%cols*s,(i/cols|0)*s,s-gap,s-gap)}
+ const m=13,cx=at%cols*s+s/2,cy=Math.max(m+2,(at/cols|0)*s+s/2);g.font='400 28px "Jersey 25",monospace';
+ const right=cx<w-190,tw=g.measureText('This one is us').width;
+ g.fillStyle='#07110f';g.fillRect(cx-m-4,cy-m-4,2*m+8,2*m+8);g.fillRect(right?cx+m+4:cx-m-tw-20,cy-m-4,tw+16,2*m+8);
+ g.fillStyle='#8ff0c8';g.fillRect(cx-m,cy-m,2*m,2*m);g.fillStyle='#e8f3ee';g.textBaseline='middle';g.fillText('This one is us',right?cx+m+12:cx-m-tw-12,cy+1)};
+new ResizeObserver(draw).observe(cv);document.fonts?.ready.then(draw);
+}
+}
+</script>
+</body>
+</html>
